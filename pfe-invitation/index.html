@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Soutenance PFE — Emna Ghorbel | ENIS 2026–2027</title>
-  <meta
-    name="description"
-    content="Invitation digitale à la soutenance de Projet de Fin d'Études d'Emna Ghorbel à l'École Nationale d'Ingénieurs de Sfax (ENIS) — 2026–2027."
-  />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23690D24' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23FAF7F0'%3EEG%3C/text%3E%3C/svg%3E"
-  />
+  <title>Ma Soutenance PFE — wiem hnia | ENIS 2026–2027</title>
+  <meta name="description"
+    content="Invitation digitale à la soutenance de Projet de Fin d'Études d'wiem hnia à l'École Nationale d'Ingénieurs de Sfax (ENIS) — 2026–2027." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23690D24' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23FAF7F0'%3EEG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body class="envelope-locked">
 
   <!-- ======================================================================
@@ -25,13 +22,8 @@
     <source src="assets/audio/graduation-theme.wav" type="audio/wav" />
   </audio>
 
-  <button
-    type="button"
-    id="audioControl"
-    class="audio-control"
-    aria-label="Mettre la musique en pause"
-    title="Musique d'ambiance"
-  >
+  <button type="button" id="audioControl" class="audio-control" aria-label="Mettre la musique en pause"
+    title="Musique d'ambiance">
     <svg id="iconPause" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="5" width="4" height="14" rx="1"></rect>
       <rect x="14" y="5" width="4" height="14" rx="1"></rect>
@@ -44,20 +36,11 @@
   <!-- ======================================================================
        1. OUVERTURE ENVELOPPE (IDENTIQUE À THE SACRED GARDEN)
        ====================================================================== -->
-  <div
-    id="weiOverlay"
-    class="wei-overlay"
-    role="button"
-    tabindex="0"
-    aria-label="Appuyer pour ouvrir l'invitation de soutenance PFE"
-  >
+  <div id="weiOverlay" class="wei-overlay" role="button" tabindex="0"
+    aria-label="Appuyer pour ouvrir l'invitation de soutenance PFE">
     <div class="wei-card-stage">
-      <img
-        id="weiImg"
-        src="assets/decorations/envelope-closed.jpg"
-        alt="Enveloppe gaufrée avec sceau EG"
-        draggable="false"
-      />
+      <img id="weiImg" src="assets/decorations/envelope-closed.jpg" alt="Enveloppe gaufrée avec sceau EG"
+        draggable="false" />
       <div id="weiTapWrap">
         <div class="wei-chevron" aria-hidden="true"></div>
         <div id="weiTapLabel">Appuyer pour ouvrir</div>
@@ -68,19 +51,9 @@
   <!-- Séquence d'ouverture lumineuse (style The Sacred Garden) -->
   <div id="weiVideoWrap" class="wei-video-wrap" aria-hidden="true">
     <div class="wei-open-stage">
-      <img
-        src="assets/decorations/envelope-inner.jpg"
-        alt=""
-        class="wei-inner-img"
-        draggable="false"
-      />
+      <img src="assets/decorations/envelope-inner.jpg" alt="" class="wei-inner-img" draggable="false" />
       <div class="wei-golden-glow"></div>
-      <img
-        src="assets/decorations/envelope-top-flap.png"
-        alt=""
-        class="wei-top-flap"
-        draggable="false"
-      />
+      <img src="assets/decorations/envelope-top-flap.png" alt="" class="wei-top-flap" draggable="false" />
     </div>
   </div>
 
@@ -93,21 +66,10 @@
       <!-- 2. HERO + LETTRE D'ACCUEIL -->
       <section class="hero-section" id="hero">
         <div class="hero-visual-frame">
-          <video
-            id="heroBackgroundVideo"
-            class="hero-bg-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-hidden="true"
-          >
-            <source
-              id="heroBackgroundVideoSource"
-              src="assets/images/Italian_villa_terrace_202604231419 (1).MP4"
-              type="video/mp4"
-            />
+          <video id="heroBackgroundVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata"
+            aria-hidden="true">
+            <source id="heroBackgroundVideoSource" src="assets/images/Italian_villa_terrace_202604231419 (1).MP4"
+              type="video/mp4" />
           </video>
           <div class="hero-veil"></div>
 
@@ -121,20 +83,15 @@
             </p>
 
             <div class="hero-name-stack reveal">
-              <span id="heroFirstName" class="hero-firstname">Emna</span>
-              <span id="heroLastName" class="hero-lastname">Ghorbel</span>
+              <span id="heroFirstName" class="hero-firstname">wiem</span>
+              <span id="heroLastName" class="hero-lastname">hnia</span>
             </div>
 
             <a href="#welcome" class="hero-scroll-cue reveal" aria-label="Défiler vers l'invitation">
               <span class="hero-scroll-text">Découvrir</span>
               <svg class="hero-scroll-arrow" viewBox="0 0 25 16" fill="none" aria-hidden="true">
-                <path
-                  d="M2 2L12.5 13L23 2"
-                  stroke="#690D24"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
+                <path d="M2 2L12.5 13L23 2" stroke="#690D24" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
               </svg>
             </a>
           </div>
@@ -142,21 +99,9 @@
 
         <!-- Jonction papier déchiré + coins floraux -->
         <div class="hero-torn-bridge" id="welcome">
-          <img
-            src="assets/decorations/torn-paper-hero.png"
-            alt=""
-            class="torn-paper-backdrop"
-          />
-          <img
-            src="assets/decorations/floral-left.png"
-            alt=""
-            class="floral-corner floral-corner--hero-left"
-          />
-          <img
-            src="assets/decorations/floral-right.png"
-            alt=""
-            class="floral-corner floral-corner--hero-right"
-          />
+          <img src="assets/decorations/torn-paper-hero.png" alt="" class="torn-paper-backdrop" />
+          <img src="assets/decorations/floral-left.png" alt="" class="floral-corner floral-corner--hero-left" />
+          <img src="assets/decorations/floral-right.png" alt="" class="floral-corner floral-corner--hero-right" />
 
           <div class="welcome-card-inner">
             <div class="academic-crest reveal">
@@ -182,22 +127,30 @@
 
         <div id="countdownContainer" class="countdown-box" aria-live="polite">
           <div class="time-block" id="tb-days">
-            <div class="number-wrap"><div class="cd-number" id="days">--</div></div>
+            <div class="number-wrap">
+              <div class="cd-number" id="days">--</div>
+            </div>
             <div class="cd-label">Jours</div>
           </div>
           <div class="cd-sep sep1">:</div>
           <div class="time-block" id="tb-hours">
-            <div class="number-wrap"><div class="cd-number" id="hours">--</div></div>
+            <div class="number-wrap">
+              <div class="cd-number" id="hours">--</div>
+            </div>
             <div class="cd-label">Heures</div>
           </div>
           <div class="cd-sep sep2">:</div>
           <div class="time-block" id="tb-mins">
-            <div class="number-wrap"><div class="cd-number" id="minutes">--</div></div>
+            <div class="number-wrap">
+              <div class="cd-number" id="minutes">--</div>
+            </div>
             <div class="cd-label">Minutes</div>
           </div>
           <div class="cd-sep sep3">:</div>
           <div class="time-block" id="tb-secs">
-            <div class="number-wrap"><div class="cd-number" id="seconds">--</div></div>
+            <div class="number-wrap">
+              <div class="cd-number" id="seconds">--</div>
+            </div>
             <div class="cd-label">Secondes</div>
           </div>
         </div>
@@ -219,7 +172,8 @@
         <div class="timeline-wrapper">
           <div class="timeline-crest-dot" aria-hidden="true">
             <svg viewBox="0 0 24 24">
-              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5L5.2 13.8V17c0 2.2 3.04 4 6.8 4s6.8-1.8 6.8-4v-3.2L12 17.5z" />
+              <path
+                d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5L5.2 13.8V17c0 2.2 3.04 4 6.8 4s6.8-1.8 6.8-4v-3.2L12 17.5z" />
             </svg>
           </div>
           <div class="timeline-axis" aria-hidden="true"></div>
@@ -249,38 +203,20 @@
           <img src="assets/decorations/petal-1.png" alt="" class="floating-petal petal-4" />
           <img src="assets/decorations/petal-2.png" alt="" class="floating-petal petal-5" />
           <img src="assets/decorations/petal-3.png" alt="" class="floating-petal petal-6" />
-          <img
-            src="assets/images/enis-venue.png"
-            alt="Illustration de l'École Nationale d'Ingénieurs de Sfax"
-            class="venue-sketch"
-          />
+          <img src="assets/images/enis-venue.png" alt="Illustration de l'École Nationale d'Ingénieurs de Sfax"
+            class="venue-sketch" />
         </div>
       </section>
 
       <section class="map-section" aria-label="Carte d'accès ENIS">
         <img src="assets/decorations/map-divider.png" alt="" class="map-divider reveal" />
         <div class="map-frame reveal">
-          <iframe
-            id="venueMapIframe"
-            title="Localisation École Nationale d'Ingénieurs de Sfax (ENIS)"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+          <iframe id="venueMapIframe" title="Localisation École Nationale d'Ingénieurs de Sfax (ENIS)" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-        <img
-          src="assets/decorations/map-divider.png"
-          alt=""
-          class="map-divider map-divider--bottom reveal"
-        />
+        <img src="assets/decorations/map-divider.png" alt="" class="map-divider map-divider--bottom reveal" />
         <div>
-          <a
-            id="venueMapDirectLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="map-link-btn"
-          >
+          <a id="venueMapDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="map-link-btn">
             Ouvrir dans Google Maps
           </a>
         </div>
@@ -318,25 +254,12 @@
         <p id="rsvpSubtitle" class="rsvp-subtitle reveal"></p>
 
         <div>
-          <button
-            type="button"
-            id="rsvpOpenBtn"
-            class="rsvp-seal-btn reveal reveal--zoom"
-            aria-label="Ouvrir le formulaire de confirmation de présence"
-          >
-            <img
-              src="assets/decorations/wax-seal-rsvp.png"
-              alt="Sceau RSVP"
-              class="rsvp-seal-img"
-            />
+          <button type="button" id="rsvpOpenBtn" class="rsvp-seal-btn reveal reveal--zoom"
+            aria-label="Ouvrir le formulaire de confirmation de présence">
+            <img src="assets/decorations/wax-seal-rsvp.png" alt="Sceau RSVP" class="rsvp-seal-img" />
             <svg class="rsvp-chevron" viewBox="0 0 25 16" fill="none" aria-hidden="true">
-              <path
-                d="M2 13L12.5 2L23 13"
-                stroke="#690D24"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+              <path d="M2 13L12.5 2L23 13" stroke="#690D24" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
             </svg>
             <span class="rsvp-cta-label">Cliquer pour ouvrir</span>
           </button>
@@ -351,7 +274,7 @@
           <h2 id="footerClosing" class="section-script-title">
             Au plaisir de vous y retrouver !
           </h2>
-          <p id="footerSignature" class="footer-signature">Emna Ghorbel</p>
+          <p id="footerSignature" class="footer-signature">wiem hnia</p>
           <p id="footerInstitution" class="footer-institution">
             École Nationale d'Ingénieurs de Sfax (ENIS) • 2026–2027
           </p>
@@ -359,16 +282,8 @@
 
         <div class="footer-photo-wrap">
           <div class="footer-top-fade"></div>
-          <img
-            src="assets/images/footer-graduate.jpg"
-            alt="Emna Ghorbel — Soutenance PFE ENIS"
-            class="footer-photo"
-          />
-          <img
-            src="assets/decorations/torn-paper-footer.png"
-            alt=""
-            class="footer-torn-bottom"
-          />
+          <img src="assets/images/footer-graduate.jpg" alt="wiem hnia — Soutenance PFE ENIS" class="footer-photo" />
+          <img src="assets/decorations/torn-paper-footer.png" alt="" class="footer-torn-bottom" />
         </div>
 
         <div class="footer-replay-bar">
@@ -384,21 +299,10 @@
   <!-- ======================================================================
        MODALE FORMULAIRE RSVP (wiem2/ rec2487446233)
        ====================================================================== -->
-  <div
-    id="rsvpModal"
-    class="rsvp-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-hidden="true"
-    aria-labelledby="rsvpModalTitle"
-  >
+  <div id="rsvpModal" class="rsvp-modal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="rsvpModalTitle">
     <div class="rsvp-modal-card">
-      <button
-        type="button"
-        id="rsvpCloseBtn"
-        class="rsvp-close-btn"
-        aria-label="Fermer la fenêtre"
-      >
+      <button type="button" id="rsvpCloseBtn" class="rsvp-close-btn" aria-label="Fermer la fenêtre">
         &times;
       </button>
 
@@ -408,26 +312,13 @@
       <form id="rsvpForm" novalidate>
         <div class="form-group">
           <label for="rsvpName" class="form-label">Votre nom complet *</label>
-          <input
-            type="text"
-            id="rsvpName"
-            name="name"
-            class="form-input"
-            placeholder="Ex. : Sarra Ben Ali"
-            required
-          />
+          <input type="text" id="rsvpName" name="name" class="form-input" placeholder="Ex. : emna ghorbel" required />
           <div id="rsvpNameError" class="form-error" aria-live="polite"></div>
         </div>
 
         <div class="form-group">
           <label for="rsvpContact" class="form-label">Email ou Téléphone</label>
-          <input
-            type="text"
-            id="rsvpContact"
-            name="contact"
-            class="form-input"
-            placeholder="Optionnel"
-          />
+          <input type="text" id="rsvpContact" name="contact" class="form-input" placeholder="Optionnel" />
         </div>
 
         <div class="form-group">
@@ -456,14 +347,9 @@
         </div>
 
         <div class="form-group">
-          <label for="rsvpMessage" class="form-label">Un mot pour Emna</label>
-          <textarea
-            id="rsvpMessage"
-            name="message"
-            rows="3"
-            class="form-textarea"
-            placeholder="Vos vœux de réussite pour la soutenance..."
-          ></textarea>
+          <label for="rsvpMessage" class="form-label">Un mot pour wiem</label>
+          <textarea id="rsvpMessage" name="message" rows="3" class="form-textarea"
+            placeholder="Vos vœux de réussite pour la soutenance..."></textarea>
         </div>
 
         <button type="submit" class="form-submit-btn">Envoyer ma confirmation</button>
@@ -472,12 +358,7 @@
       <div id="rsvpSuccessBox" class="rsvp-success-box" aria-live="polite">
         <h4 class="rsvp-success-title">Merci infiniment !</h4>
         <p id="rsvpSuccessText" class="rsvp-success-text"></p>
-        <button
-          type="button"
-          id="rsvpEditAgainBtn"
-          class="map-link-btn"
-          style="margin-top: 18px"
-        >
+        <button type="button" id="rsvpEditAgainBtn" class="map-link-btn" style="margin-top: 18px">
           Modifier ma réponse
         </button>
       </div>
@@ -487,4 +368,5 @@
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

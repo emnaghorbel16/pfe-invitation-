@@ -2,7 +2,7 @@
   "use strict";
 
   const cfg = window.INVITATION_CONFIG || {};
-  const STORAGE_KEY = "pfe_rsvp_emna_ghorbel_v1";
+  const STORAGE_KEY = "pfe_rsvp_wiem_hnia_v1";
 
   /* ------------------------------------------------------------------------
      0. Chargement optionnel du fichier .env (actif via serveur HTTP local)
@@ -135,8 +135,8 @@
         .filter(Boolean)
         .join("  •  ")
     );
-    setText("heroFirstName", cfg.candidate?.firstName || "Emna");
-    setText("heroLastName", cfg.candidate?.lastName || "Ghorbel");
+    setText("heroFirstName", cfg.candidate?.firstName || "wiem");
+    setText("heroLastName", cfg.candidate?.lastName || "hnia");
 
     setText("crestBadge", `${cfg.candidate?.monogram || "EG"} • ${cfg.academicYear || "2026–2027"}`);
     setText("welcomeHeadline", cfg.welcome?.headline || "Une Étape Vers l'Avenir");
@@ -206,7 +206,7 @@
 
     // Footer
     setText("footerClosing", cfg.footer?.closingLine || "Au plaisir de vous y retrouver !");
-    setText("footerSignature", cfg.footer?.signature || cfg.candidate?.fullName || "Emna Ghorbel");
+    setText("footerSignature", cfg.footer?.signature || cfg.candidate?.fullName || "wiem hnia");
     setText(
       "footerInstitution",
       `${cfg.institution || "ENIS"} • ${cfg.academicYear || "2026–2027"}`
