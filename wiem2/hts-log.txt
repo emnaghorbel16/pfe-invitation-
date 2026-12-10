@@ -1,0 +1,28 @@
+HTTrack3.52-0 launched on Thu, 10 Dec 2026 00:21:12 at https://webgencyinvitations.com/thesacredgarden +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "fr, en, *" https://webgencyinvitations.com/thesacredgarden -O1 "C:\Mes Sites Web\wiem2" +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/popup/ (from https://static.tildacdn.net/ws/project11836131/tilda-blocks-page155232023.min.js?t=1791709086)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/static3.tildacdn.com/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/empty/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/resizeb/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/cover/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/accessor.set (from https://static.tildacdn.net/js/tilda-animation-2.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/product/detail/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/payment/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/submitted/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/readtime/ (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/cookieenabled/ (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tildafavicon.ico (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:21:50	Error: 	"Not Found" (404) at link https://www.google.com/recaptcha/api2/ (from https://www.google.com/recaptcha/api.js?render=explicit)
+00:21:52	Error: 	"Not Found" (404) at link https://www.google.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__fr.js (from https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__fr.js)
+
+HTTrack Website Copier/3.52-0 mirror complete in 40 seconds : 123 links scanned, 105 files written (34577835 bytes overall) [33833307 bytes received at 845832 bytes/sec], 1180292 bytes transferred using HTTP compression in 41 files, ratio 28%, 6.8 requests per connection
+(16 errors, 0 warnings, 0 messages)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)

@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'Beau Rivage';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts.gstatic.com/s/beaurivage/v2/UcCi3FIgIG2bH4mMNWJUlmg3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rufina';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts.gstatic.com/s/rufina/v17/Yq6V-LyURyLy-aKyow.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rufina';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts.gstatic.com/s/rufina/v17/Yq6W-LyURyLy-aKKHztAvA.ttf) format('truetype');
+}

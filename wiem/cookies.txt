@@ -1,0 +1,4 @@
+# Netscape HTTP Cookie File
+# Written by HTTrack Website Copier
+.vkvideo.ru	TRUE	/	TRUE	1828393957	remixstlid	9105969640834692792_A6B9I7JUyDZhV3YN3OV2Qyu3MhEazSxOZAjgASZSBR8
+.vkvideo.ru	TRUE	/	TRUE	1828394282	remixstid	1979500757_eJuhtsQ8X6lki5EPRugFvTVket4pMl2hPyZOwbMCaZ4

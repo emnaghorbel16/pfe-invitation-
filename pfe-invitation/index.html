@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Soutenance PFE — Emna Ghorbel | ENIS 2026–2027</title>
+  <meta
+    name="description"
+    content="Invitation digitale à la soutenance de Projet de Fin d'Études d'Emna Ghorbel à l'École Nationale d'Ingénieurs de Sfax (ENIS) — 2026–2027."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23690D24' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23FAF7F0'%3EEG%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="envelope-locked">
+
+  <!-- ======================================================================
+       AUDIO D'AMBIANCE (INSTRUMENTAL PIANO DOUX)
+       ====================================================================== -->
+  <audio id="invitationAudio" loop preload="auto">
+    <source src="assets/audio/graduation-theme.wav" type="audio/wav" />
+  </audio>
+
+  <button
+    type="button"
+    id="audioControl"
+    class="audio-control"
+    aria-label="Mettre la musique en pause"
+    title="Musique d'ambiance"
+  >
+    <svg id="iconPause" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+    <svg id="iconPlay" viewBox="0 0 24 24" style="display: none" aria-hidden="true">
+      <polygon points="6,4 20,12 6,20"></polygon>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       1. OUVERTURE ENVELOPPE (ARCHITECTURE wiem/ DOLCE VITA)
+       ====================================================================== -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Ouverture de l'invitation">
+    <div class="envelope-backdrop-veil"></div>
+    <div class="envelope-stage">
+      <img src="assets/decorations/env-left.png" alt="" class="env-flap env-flap--left" />
+      <img src="assets/decorations/env-right.png" alt="" class="env-flap env-flap--right" />
+      <img src="assets/decorations/env-bottom.png" alt="" class="env-flap env-flap--bottom" />
+      <img src="assets/decorations/env-top.png" alt="" class="env-flap env-flap--top" />
+
+      <button
+        type="button"
+        id="envelopeTrigger"
+        class="envelope-trigger"
+        aria-label="Cliquer pour ouvrir l'invitation de soutenance PFE"
+      >
+        <div class="env-seal-wrap">
+          <img
+            src="assets/decorations/wax-seal-open.png"
+            alt="Sceau de cire EG"
+            class="env-seal-img"
+          />
+        </div>
+        <span class="env-hint">Cliquer pour ouvrir</span>
+        <span class="env-subhint">Emna Ghorbel • ENIS</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CORPS PRINCIPAL (ARCHITECTURE wiem2/ THE SACRED GARDEN)
+       ====================================================================== -->
+  <main class="invitation-page">
+    <div class="invitation-column">
+
+      <!-- 2. HERO + LETTRE D'ACCUEIL -->
+      <section class="hero-section" id="hero">
+        <div class="hero-visual-frame">
+          <img
+            src="assets/images/hero-graduation.jpg"
+            alt="Soutenance PFE Emna Ghorbel"
+            class="hero-bg-photo"
+          />
+          <div class="hero-veil"></div>
+
+          <div class="hero-overlay-content">
+            <h1 id="heroTitle" class="hero-kicker reveal">Ma Soutenance PFE</h1>
+            <div id="heroInstitution" class="hero-meta-pill reveal">
+              ENIS • Sfax • 2026–2027
+            </div>
+            <p id="heroDateLine" class="hero-date-line reveal">
+              Date à confirmer • Heure à confirmer
+            </p>
+
+            <div class="hero-name-stack reveal">
+              <span id="heroFirstName" class="hero-firstname">Emna</span>
+              <span id="heroLastName" class="hero-lastname">Ghorbel</span>
+            </div>
+
+            <a href="#welcome" class="hero-scroll-cue reveal" aria-label="Défiler vers l'invitation">
+              <span class="hero-scroll-text">Découvrir</span>
+              <svg class="hero-scroll-arrow" viewBox="0 0 25 16" fill="none" aria-hidden="true">
+                <path
+                  d="M2 2L12.5 13L23 2"
+                  stroke="#690D24"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Jonction papier déchiré + coins floraux -->
+        <div class="hero-torn-bridge" id="welcome">
+          <img
+            src="assets/decorations/torn-paper-hero.png"
+            alt=""
+            class="torn-paper-backdrop"
+          />
+          <img
+            src="assets/decorations/floral-left.png"
+            alt=""
+            class="floral-corner floral-corner--hero-left"
+          />
+          <img
+            src="assets/decorations/floral-right.png"
+            alt=""
+            class="floral-corner floral-corner--hero-right"
+          />
+
+          <div class="welcome-card-inner">
+            <div class="academic-crest reveal">
+              <span class="crest-line"></span>
+              <span id="crestBadge" class="crest-badge">EG • 2026–2027</span>
+              <span class="crest-line"></span>
+            </div>
+
+            <h2 id="welcomeHeadline" class="section-script-title reveal">
+              Une Étape Vers l'Avenir
+            </h2>
+            <p id="welcomeSubheadline" class="welcome-sub reveal">
+              Soutenance de Projet de Fin d'Études
+            </p>
+            <p id="welcomeMessage" class="welcome-letter reveal"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COMPTE À REBOURS (wiem2/ rec2487446093) -->
+      <section class="countdown-section" id="countdown">
+        <h2 class="section-script-title reveal">La Soutenance Commence Dans</h2>
+
+        <div id="countdownContainer" class="countdown-box" aria-live="polite">
+          <div class="time-block" id="tb-days">
+            <div class="number-wrap"><div class="cd-number" id="days">--</div></div>
+            <div class="cd-label">Jours</div>
+          </div>
+          <div class="cd-sep sep1">:</div>
+          <div class="time-block" id="tb-hours">
+            <div class="number-wrap"><div class="cd-number" id="hours">--</div></div>
+            <div class="cd-label">Heures</div>
+          </div>
+          <div class="cd-sep sep2">:</div>
+          <div class="time-block" id="tb-mins">
+            <div class="number-wrap"><div class="cd-number" id="minutes">--</div></div>
+            <div class="cd-label">Minutes</div>
+          </div>
+          <div class="cd-sep sep3">:</div>
+          <div class="time-block" id="tb-secs">
+            <div class="number-wrap"><div class="cd-number" id="seconds">--</div></div>
+            <div class="cd-label">Secondes</div>
+          </div>
+        </div>
+
+        <p id="countdownStatus" class="countdown-status"></p>
+      </section>
+
+      <!-- 4. PROGRAMME DE LA JOURNÉE (wiem2/ rec2487446103) -->
+      <section class="schedule-section torn-card-bg" id="schedule">
+        <img src="assets/decorations/torn-paper-top.png" alt="" class="torn-edge-top" />
+        <img src="assets/decorations/torn-paper-bottom.png" alt="" class="torn-edge-bottom" />
+
+        <div class="schedule-header reveal">
+          <img src="assets/decorations/ornament-left.png" alt="" class="ornament-wing" />
+          <h2 class="section-script-title">Programme</h2>
+          <img src="assets/decorations/ornament-right.png" alt="" class="ornament-wing" />
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-crest-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5L5.2 13.8V17c0 2.2 3.04 4 6.8 4s6.8-1.8 6.8-4v-3.2L12 17.5z" />
+            </svg>
+          </div>
+          <div class="timeline-axis" aria-hidden="true"></div>
+          <div id="timelineList"></div>
+        </div>
+      </section>
+
+      <!-- 5. LIEU & CARTE (wiem2/ rec2487446153 + rec2487446163) -->
+      <section class="venue-section" id="venue">
+        <h2 class="section-script-title reveal">Lieu de la Soutenance</h2>
+        <img src="assets/decorations/ornament-center.png" alt="" class="ornament-center reveal" />
+
+        <p id="venueName" class="venue-name reveal">
+          École Nationale d'Ingénieurs de Sfax (ENIS)
+        </p>
+        <p id="venueRoom" class="venue-room reveal">
+          Amphithéâtre / Salle à confirmer
+        </p>
+        <p id="venueAddress" class="venue-address reveal">
+          Campus ENIS, Sfax — Tunisie
+        </p>
+
+        <div class="venue-illustration-stage reveal reveal--zoom">
+          <img src="assets/decorations/petal-1.png" alt="" class="floating-petal petal-1" />
+          <img src="assets/decorations/petal-2.png" alt="" class="floating-petal petal-2" />
+          <img src="assets/decorations/petal-3.png" alt="" class="floating-petal petal-3" />
+          <img src="assets/decorations/petal-1.png" alt="" class="floating-petal petal-4" />
+          <img src="assets/decorations/petal-2.png" alt="" class="floating-petal petal-5" />
+          <img src="assets/decorations/petal-3.png" alt="" class="floating-petal petal-6" />
+          <img
+            src="assets/images/enis-venue.png"
+            alt="Illustration de l'École Nationale d'Ingénieurs de Sfax"
+            class="venue-sketch"
+          />
+        </div>
+      </section>
+
+      <section class="map-section" aria-label="Carte d'accès ENIS">
+        <img src="assets/decorations/map-divider.png" alt="" class="map-divider reveal" />
+        <div class="map-frame reveal">
+          <iframe
+            id="venueMapIframe"
+            title="Localisation École Nationale d'Ingénieurs de Sfax (ENIS)"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <img
+          src="assets/decorations/map-divider.png"
+          alt=""
+          class="map-divider map-divider--bottom reveal"
+        />
+        <div>
+          <a
+            id="venueMapDirectLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link-btn"
+          >
+            Ouvrir dans Google Maps
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. TENUE & NOTE AUX INVITÉS (wiem2/ rec2487446183) -->
+      <section class="notes-section" id="notes">
+        <img src="assets/decorations/torn-paper-card.png" alt="" class="notes-paper-bg" />
+        <img src="assets/decorations/floral-corner-top.png" alt="" class="notes-floral-top" />
+        <img src="assets/decorations/floral-corner-bottom.png" alt="" class="notes-floral-bottom" />
+
+        <div class="notes-content">
+          <div class="notes-block reveal">
+            <h2 id="dressCodeTitle" class="section-script-title">Tenue Souhaitée</h2>
+            <p id="dressCodeText" class="notes-text"></p>
+            <div class="palette-swatches" aria-label="Palette de l'événement : bordeaux, ivoire, champagne et doré">
+              <span class="swatch" style="background: #690D24" title="Bordeaux"></span>
+              <span class="swatch" style="background: #450817" title="Bordeaux Foncé"></span>
+              <span class="swatch" style="background: #FAF7F0" title="Ivoire"></span>
+              <span class="swatch" style="background: #F3E4CC" title="Champagne"></span>
+              <span class="swatch" style="background: #D4AF37" title="Doré"></span>
+            </div>
+          </div>
+
+          <div class="notes-block reveal">
+            <h2 id="guestNoteTitle" class="section-script-title">Note aux Invités</h2>
+            <p id="guestNoteText" class="notes-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONFIRMATION DE PRÉSENCE / RSVP (wiem2/ rec2487446223) -->
+      <section class="rsvp-section" id="rsvp">
+        <h2 id="rsvpTitle" class="section-script-title reveal">Confirmez Votre Présence</h2>
+        <p id="rsvpSubtitle" class="rsvp-subtitle reveal"></p>
+
+        <div>
+          <button
+            type="button"
+            id="rsvpOpenBtn"
+            class="rsvp-seal-btn reveal reveal--zoom"
+            aria-label="Ouvrir le formulaire de confirmation de présence"
+          >
+            <img
+              src="assets/decorations/wax-seal-rsvp.png"
+              alt="Sceau RSVP"
+              class="rsvp-seal-img"
+            />
+            <svg class="rsvp-chevron" viewBox="0 0 25 16" fill="none" aria-hidden="true">
+              <path
+                d="M2 13L12.5 2L23 13"
+                stroke="#690D24"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="rsvp-cta-label">Cliquer pour ouvrir</span>
+          </button>
+        </div>
+
+        <div id="rsvpSavedBadge" class="rsvp-saved-pill" style="display: none"></div>
+      </section>
+
+      <!-- 8. PIED DE PAGE (wiem2/ rec2487446253) -->
+      <footer class="footer-section">
+        <div class="footer-text-overlay reveal">
+          <h2 id="footerClosing" class="section-script-title">
+            Au plaisir de vous y retrouver !
+          </h2>
+          <p id="footerSignature" class="footer-signature">Emna Ghorbel</p>
+          <p id="footerInstitution" class="footer-institution">
+            École Nationale d'Ingénieurs de Sfax (ENIS) • 2026–2027
+          </p>
+        </div>
+
+        <div class="footer-photo-wrap">
+          <div class="footer-top-fade"></div>
+          <img
+            src="assets/images/footer-graduate.jpg"
+            alt="Emna Ghorbel — Soutenance PFE ENIS"
+            class="footer-photo"
+          />
+          <img
+            src="assets/decorations/torn-paper-footer.png"
+            alt=""
+            class="footer-torn-bottom"
+          />
+        </div>
+
+        <div class="footer-replay-bar">
+          <button type="button" id="replayEnvelopeBtn" class="replay-envelope-btn">
+            Revoir l'enveloppe d'ouverture
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       MODALE FORMULAIRE RSVP (wiem2/ rec2487446233)
+       ====================================================================== -->
+  <div
+    id="rsvpModal"
+    class="rsvp-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="rsvpModalTitle"
+  >
+    <div class="rsvp-modal-card">
+      <button
+        type="button"
+        id="rsvpCloseBtn"
+        class="rsvp-close-btn"
+        aria-label="Fermer la fenêtre"
+      >
+        &times;
+      </button>
+
+      <h3 id="rsvpModalTitle" class="rsvp-modal-title">Confirmer votre présence</h3>
+      <p id="rsvpModalDeadline" class="rsvp-modal-deadline"></p>
+
+      <form id="rsvpForm" novalidate>
+        <div class="form-group">
+          <label for="rsvpName" class="form-label">Votre nom complet *</label>
+          <input
+            type="text"
+            id="rsvpName"
+            name="name"
+            class="form-input"
+            placeholder="Ex. : Sarra Ben Ali"
+            required
+          />
+          <div id="rsvpNameError" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpContact" class="form-label">Email ou Téléphone</label>
+          <input
+            type="text"
+            id="rsvpContact"
+            name="contact"
+            class="form-input"
+            placeholder="Optionnel"
+          />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Serez-vous présent(e) ? *</span>
+          <div class="radio-group" role="radiogroup" aria-label="Confirmation de présence">
+            <label class="radio-option">
+              <input type="radio" name="attending" value="yes" />
+              <span>J'accepte avec grand plaisir</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="attending" value="no" />
+              <span>Je ne pourrai malheureusement pas assister</span>
+            </label>
+          </div>
+          <div id="rsvpAttendError" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpGuests" class="form-label">Nombre de personnes</label>
+          <select id="rsvpGuests" name="guests" class="form-select">
+            <option value="1">1 personne</option>
+            <option value="2">2 personnes</option>
+            <option value="3">3 personnes</option>
+            <option value="4">4 personnes ou plus</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpMessage" class="form-label">Un mot pour Emna</label>
+          <textarea
+            id="rsvpMessage"
+            name="message"
+            rows="3"
+            class="form-textarea"
+            placeholder="Vos vœux de réussite pour la soutenance..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="form-submit-btn">Envoyer ma confirmation</button>
+      </form>
+
+      <div id="rsvpSuccessBox" class="rsvp-success-box" aria-live="polite">
+        <h4 class="rsvp-success-title">Merci infiniment !</h4>
+        <p id="rsvpSuccessText" class="rsvp-success-text"></p>
+        <button
+          type="button"
+          id="rsvpEditAgainBtn"
+          class="map-link-btn"
+          style="margin-top: 18px"
+        >
+          Modifier ma réponse
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

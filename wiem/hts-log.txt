@@ -1,0 +1,33 @@
+HTTrack3.52-0 launched on Thu, 10 Dec 2026 00:16:40 at https://webgencyinvitations.com/dolcevita +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qYC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "fr, en, *" -Y https://webgencyinvitations.com/dolcevita#httrack-bundle=webgencyinvitations.com -O1 "C:\Mes Sites Web\wiem" +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+00:16:43	Error: 	"Forbidden" (403) at link https://ws.tildacdn.com/ (from https://webgencyinvitations.com/dolcevita)
+00:17:59	Error: 	"No Content" (204) at link https://static.tildacdn.net/ (from https://webgencyinvitations.com/dolcevita)
+00:18:07	Error: 	"Not Found" (404) at link https://fonts.googleapis.com/ (from https://webgencyinvitations.com/dolcevita)
+00:18:08	Error: 	"Not Found" (404) at link https://fonts.gstatic.com/ (from https://webgencyinvitations.com/dolcevita)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/popup/ (from https://static.tildacdn.net/ws/project11836131/tilda-blocks-page152497353.min.js?t=1792242877)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/static3.tildacdn.com/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/empty/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/resizeb/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/-/cover/ (from https://static.tildacdn.net/js/tilda-lazyload-1.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/accessor.set (from https://static.tildacdn.net/js/tilda-animation-2.0.min.js)
+00:18:46	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/vd.tilda.cc (from https://static.tildacdn.net/js/tilda-video-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/product/detail/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/payment/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/submitted/ (from https://static.tildacdn.net/js/tilda-events-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/readtime/ (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tilda/cookieenabled/ (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://webgencyinvitations.com/tildafavicon.ico (from https://static.tildacdn.net/js/tilda-stat-1.0.min.js)
+00:18:47	Error: 	"Not Found" (404) at link https://www.google.com/recaptcha/api2/ (from https://www.google.com/recaptcha/api.js?render=explicit)
+00:18:48	Error: 	"Not Found" (404) at link https://www.google.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__fr.js (from https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__fr.js)
+
+HTTrack Website Copier/3.52-0 mirror complete in 2 minutes 8 seconds : 145 links scanned, 117 files written (20512497 bytes overall), 38 files updated [3405410 bytes received at 26604 bytes/sec], 382489 bytes transferred using HTTP compression in 25 files, ratio 43%, 2.5 requests per connection
+(21 errors, 0 warnings, 0 messages)
+(Some links above the start directory were not mirrored. Pass -B (--can-go-up-and-down) to mirror them.)
