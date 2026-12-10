@@ -14,7 +14,7 @@ window.INVITATION_CONFIG = {
     monogram: "WH",
   },
   images: {
-    openingEnvelope: "assets/decorations/envelope-closed.jpg",
+    openingEnvelope: "assets/decorations/envelope-closed.png",
     heroBackgroundVideo: "assets/images/Italian_villa_terrace_202604231419 (1).MP4",
   },
   title: "Ma Soutenance PFE",
