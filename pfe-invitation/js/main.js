@@ -4,6 +4,29 @@
   const cfg = window.INVITATION_CONFIG || {};
   const STORAGE_KEY = "pfe_rsvp_wiem_hnia_v1";
 
+  /* ------------------------------------------------------------------------
+     0. Chargement optionnel du fichier .env (actif via serveur HTTP local)
+     ------------------------------------------------------------------------ */
+  function parseDotEnv(text) {
+    const env = {};
+    text.split(/\r?\n/).forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) return;
+      const eq = line.indexOf("=");
+      if (eq === -1) return;
+      const key = line.slice(0, eq).trim();
+      let val = line.slice(eq + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      env[key] = val.replace(/\\n/g, "\n");
+    });
+    return env;
+  }
+
   function applyEnvToConfig(env) {
     const has = (k) => Object.prototype.hasOwnProperty.call(env, k);
     if (has("CANDIDATE_FIRST_NAME")) cfg.candidate.firstName = env.CANDIDATE_FIRST_NAME;
@@ -65,8 +88,16 @@
     if (env.COLOR_GOLD) rootStyle.setProperty("--gold", env.COLOR_GOLD);
   }
 
-  function loadEnvOverrides() {
-    applyEnvToConfig(window.INVITATION_ENV || {});
+  async function loadEnvOverrides() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const res = await fetch(".env", { cache: "no-store" });
+      if (!res.ok) return;
+      const text = await res.text();
+      applyEnvToConfig(parseDotEnv(text));
+    } catch {
+      // Garde les valeurs par défaut de js/config.js
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -680,8 +711,8 @@
   /* ------------------------------------------------------------------------
      Initialisation
      ------------------------------------------------------------------------ */
-  document.addEventListener("DOMContentLoaded", () => {
-    loadEnvOverrides();
+  document.addEventListener("DOMContentLoaded", async () => {
+    await loadEnvOverrides();
     hydrateFromConfig();
     initEnvelopeAndAudio();
     initDateReveal();
