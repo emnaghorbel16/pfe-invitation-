@@ -24,7 +24,7 @@ window.INVITATION_CONFIG = {
   academicYear: "2026–2027",
 
   // --- Date et Heure de la soutenance (à compléter dès confirmation) ---
-  // Format ISO pour le compte à rebours : "YYYY-MM-DDTHH:MM:SS"
+  // Format ISO : "YYYY-MM-DDTHH:MM:SS". La date alimente les cartes à gratter.
   // Laissez "" tant que la date n'est pas encore fixée.
   defense: {
     targetDateIso: "",
@@ -39,9 +39,9 @@ window.INVITATION_CONFIG = {
     room: "Amphithéâtre / Salle à confirmer",
     addressLine: "Campus FSS, Sfax — Tunisie",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=%C3%89cole+Nationale+d'Ing%C3%A9nieurs+de+Sfax+(ENIS)&output=embed",
+      "https://www.google.com/maps?q=%C3%89cole+Nationale+d'Ing%C3%A9nieurs+de+Sfax+(FSS)&output=embed",
     mapDirectUrl:
-      "https://www.google.com/maps/search/?api=1&query=%C3%89cole+Nationale+d'Ing%C3%A9nieurs+de+Sfax+(ENIS)",
+      "https://www.google.com/maps/search/?api=1&query=%C3%89cole+Nationale+d'Ing%C3%A9nieurs+de+Sfax+(FSS)",
   },
 
   // --- Message d'accueil ---
@@ -49,7 +49,7 @@ window.INVITATION_CONFIG = {
     headline: "Une Étape Vers l'Avenir",
     subheadline: "Soutenance de Projet de Fin d'Études",
     message:
-      "Chers parents, chers professeurs, chers amis,\n\nAprès des années d'études, de défis et de passion à l'ENIS, j'ai l'immense joie de vous convier à la soutenance de mon Projet de Fin d'Études. Votre présence et votre soutien rendront ce moment inoubliable.",
+      "Chers parents, chers professeurs, chers amis,\n\nAprès des années d'études, de défis et de passion à l'FSS, j'ai l'immense joie de vous convier à la soutenance de mon Projet de Fin d'Études. Votre présence et votre soutien rendront ce moment inoubliable.",
   },
 
   // --- Programme de la journée (modifiable facilement) ---

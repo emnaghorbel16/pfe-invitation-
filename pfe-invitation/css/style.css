@@ -654,128 +654,122 @@ button {
 }
 
 /* ============================================================================
-   3. COMPTE À REBOURS (wiem2/ rec2487446093)
+   3. DATE À GRATTER
    ============================================================================ */
-.countdown-section {
-  padding: 36px 18px 34px;
+.date-reveal-section {
+  padding: 40px 18px 44px;
   text-align: center;
   background-color: var(--ivory);
 }
 
-.countdown-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin-top: 26px;
+.date-reveal-instruction {
+  margin: 8px 0 26px;
+  color: var(--gold-deep);
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 4vw, 21px);
 }
 
-.time-block {
-  text-align: center;
-  min-width: 64px;
+.date-reveal-instruction::before,
+.date-reveal-instruction::after {
+  content: "✦";
+  padding: 0 9px;
+  color: var(--gold);
 }
 
-.number-wrap {
+.date-scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 24px);
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.date-scratch-item {
+  min-width: 0;
+}
+
+.date-scratch-card {
+  position: relative;
+  aspect-ratio: 1;
   overflow: hidden;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffdf7, #f3e4cc);
+  box-shadow: 0 8px 22px rgba(69, 8, 23, 0.12);
 }
 
-.cd-number {
-  font-size: 44px;
+.date-scratch-value {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  padding: 6px;
+  color: var(--burgundy);
   font-family: var(--font-num);
-  line-height: 1.15;
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1.1;
+}
+
+.date-scratch-value[data-date-part="month"] {
+  font-size: clamp(11px, 3.5vw, 25px);
+  text-transform: uppercase;
+}
+
+.date-scratch-cover {
+  position: absolute;
+  inset: 0;
   display: block;
-  white-space: nowrap;
-  background: linear-gradient(
-    105deg,
-    #8F6A20 0%,
-    #A67D2B 25%,
-    #D4AF37 46%,
-    #F3E4CC 52%,
-    #D4AF37 58%,
-    #A67D2B 75%,
-    #8F6A20 100%
-  );
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  clip-path: inset(0 100% 0 0);
-  transition: transform 0.52s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.52s ease;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.55s ease;
 }
 
-.cd-number.revealed {
-  animation: inkReveal 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards,
-    candleShimmer 4.5s ease-in-out 1.1s infinite;
+.date-scratch-cover[hidden] {
+  display: none;
 }
 
-#tb-days .cd-number.revealed { animation-delay: 0s, 1.1s; }
-#tb-hours .cd-number.revealed { animation-delay: 0.18s, 1.28s; }
-#tb-mins .cd-number.revealed { animation-delay: 0.36s, 1.46s; }
-#tb-secs .cd-number.revealed { animation-delay: 0.54s, 1.64s; }
-
-@keyframes inkReveal {
-  0% { clip-path: inset(0 100% 0 0); }
-  100% { clip-path: inset(0 0% 0 0); }
+.date-scratch-cover:active {
+  cursor: grabbing;
 }
 
-@keyframes candleShimmer {
-  0% { background-position: 100% 0; }
-  50% { background-position: 0% 0; }
-  100% { background-position: 100% 0; }
+.date-scratch-cover:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: -5px;
 }
 
-.cd-number.flip-out {
-  transform: translateY(-60%);
+.date-scratch-cover.is-cleared {
   opacity: 0;
+  pointer-events: none;
 }
 
-.cd-number.flip-in {
-  transform: translateY(60%);
-  opacity: 0;
-  transition: none;
-}
-
-.cd-label {
-  font-size: 15px;
-  margin-top: 6px;
+.date-scratch-label {
+  display: block;
+  margin-top: 11px;
   color: var(--gold-deep);
   font-family: var(--font-num);
-  opacity: 0;
-  transition: opacity 0.8s ease;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
 }
 
-.cd-label.revealed { opacity: 0.9; }
-#tb-days .cd-label.revealed { transition-delay: 0.8s; }
-#tb-hours .cd-label.revealed { transition-delay: 0.96s; }
-#tb-mins .cd-label.revealed { transition-delay: 1.12s; }
-#tb-secs .cd-label.revealed { transition-delay: 1.28s; }
-
-.cd-sep {
-  font-size: 46px;
-  margin-top: -32px;
-  color: var(--gold-deep);
-  line-height: 1;
-  font-family: var(--font-num);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.cd-sep.revealed { opacity: 0.85; }
-.sep1.revealed { transition-delay: 0.25s; }
-.sep2.revealed { transition-delay: 0.43s; }
-.sep3.revealed { transition-delay: 0.61s; }
-
-.countdown-status {
-  margin-top: 16px;
+.date-reveal-status {
+  min-height: 1.5em;
+  margin: 18px 0 0;
+  color: var(--burgundy);
   font-family: var(--font-serif);
   font-size: 14px;
   font-style: italic;
-  color: var(--burgundy);
-  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-scratch-cover {
+    transition: none;
+  }
 }
 
 /* ============================================================================

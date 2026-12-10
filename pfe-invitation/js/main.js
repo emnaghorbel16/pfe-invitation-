@@ -346,110 +346,201 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Compte à rebours animé (wiem2/ candleShimmer + flip)
+     3. Date révélée en grattant les cartes
      ------------------------------------------------------------------------ */
-  function initCountdown() {
-    const elDays = document.getElementById("days");
-    const elHours = document.getElementById("hours");
-    const elMins = document.getElementById("minutes");
-    const elSecs = document.getElementById("seconds");
-    const statusEl = document.getElementById("countdownStatus");
-    const container = document.getElementById("countdownContainer");
-
-    if (!container || !elDays || !elHours || !elMins || !elSecs) return;
+  function initDateReveal() {
+    const grid = document.getElementById("dateScratchGrid");
+    const instruction = document.querySelector(".date-reveal-instruction");
+    const status = document.getElementById("dateRevealStatus");
+    if (!grid || !instruction || !status) return;
 
     const rawIso = (cfg.defense?.targetDateIso || "").trim();
-    const parsedTarget = rawIso ? new Date(rawIso) : null;
-    const hasValidDate =
-      parsedTarget instanceof Date && !Number.isNaN(parsedTarget.getTime());
+    const match = rawIso.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/);
+    let dateParts = null;
 
-    const prev = { days: null, hours: null, minutes: null, seconds: null };
-    let revealed = false;
-
-    function flip(el, newVal) {
-      if (el.textContent === newVal) return;
-      el.classList.add("flip-out");
-      setTimeout(() => {
-        el.classList.remove("flip-out");
-        el.classList.add("flip-in");
-        el.textContent = newVal;
-        void el.offsetHeight;
-        el.classList.remove("flip-in");
-      }, 480);
-    }
-
-    function revealDigits() {
-      if (revealed) return;
-      revealed = true;
-      container.querySelectorAll(".cd-number, .cd-label, .cd-sep").forEach((el) => {
-        el.classList.add("revealed");
-      });
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          revealDigits();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    observer.observe(container);
-
-    if (!hasValidDate) {
-      elDays.textContent = "--";
-      elHours.textContent = "--";
-      elMins.textContent = "--";
-      elSecs.textContent = "--";
-      if (statusEl) {
-        statusEl.textContent =
-          "Date et heure à définir dans js/config.js dès confirmation officielle.";
+    if (match) {
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (
+        date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day
+      ) {
+        dateParts = {
+          day: String(day).padStart(2, "0"),
+          month: new Intl.DateTimeFormat("fr-FR", {
+            month: "long",
+            timeZone: "UTC",
+          }).format(date).toLocaleUpperCase("fr-FR"),
+          year: String(year),
+        };
       }
+    }
+
+    const items = Array.from(grid.querySelectorAll(".date-scratch-item"));
+    if (!dateParts) {
+      items.forEach((item) => {
+        const value = item.querySelector(".date-scratch-value");
+        const canvas = item.querySelector(".date-scratch-cover");
+        if (value) {
+          value.textContent = "—";
+          value.removeAttribute("aria-hidden");
+        }
+        if (canvas) {
+          canvas.hidden = true;
+          canvas.tabIndex = -1;
+        }
+      });
+      instruction.textContent = "La date sera révélée dès sa confirmation.";
+      status.textContent = "";
       return;
     }
 
-    if (statusEl) {
-      statusEl.textContent = [cfg.defense?.dateDisplay, cfg.defense?.timeDisplay]
-        .filter((v) => v && v !== "Date à confirmer" && v !== "Heure à confirmer")
-        .join(" • ");
+    let revealedCount = 0;
+    const timeDisplay = (cfg.defense?.timeDisplay || "").trim();
+    const hasTime = timeDisplay && timeDisplay !== "Heure à confirmer";
+    status.textContent = hasTime ? `Heure : ${timeDisplay}` : "";
+
+    function paintCover(ctx, width, height) {
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#e9dec8");
+      gradient.addColorStop(0.48, "#d8c6a4");
+      gradient.addColorStop(1, "#eee3cf");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = "rgba(255, 252, 244, 0.36)";
+      ctx.lineWidth = 2;
+      for (let x = -height; x < width + height; x += 18) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + height * 0.7, height);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(105, 13, 36, 0.38)";
+      ctx.font = "600 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("GRATTEZ ICI", width / 2, height / 2);
+
+      ctx.strokeStyle = "rgba(255, 252, 244, 0.65)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(1, 1, width - 2, height - 2);
     }
 
-    function tick() {
-      const dist = parsedTarget.getTime() - Date.now();
-      if (dist <= 0) {
-        elDays.textContent = "00";
-        elHours.textContent = "00";
-        elMins.textContent = "00";
-        elSecs.textContent = "00";
-        if (statusEl) statusEl.textContent = "Le grand jour est arrivé !";
-        return;
-      }
-      const d = String(Math.floor(dist / 86400000)).padStart(2, "0");
-      const h = String(Math.floor((dist % 86400000) / 3600000)).padStart(2, "0");
-      const m = String(Math.floor((dist % 3600000) / 60000)).padStart(2, "0");
-      const s = String(Math.floor((dist % 60000) / 1000)).padStart(2, "0");
+    items.forEach((item) => {
+      const value = item.querySelector(".date-scratch-value");
+      const canvas = item.querySelector(".date-scratch-cover");
+      const part = canvas?.dataset.datePart;
+      const dateValue = dateParts[part];
+      if (!dateValue || !value || !canvas) return;
 
-      if (d !== prev.days) {
-        flip(elDays, d);
-        prev.days = d;
-      }
-      if (h !== prev.hours) {
-        flip(elHours, h);
-        prev.hours = h;
-      }
-      if (m !== prev.minutes) {
-        flip(elMins, m);
-        prev.minutes = m;
-      }
-      if (s !== prev.seconds) {
-        flip(elSecs, s);
-        prev.seconds = s;
-      }
-    }
+      value.textContent = dateValue;
+      value.setAttribute("aria-hidden", "true");
+      const label = item.querySelector(".date-scratch-label")?.textContent || part;
+      canvas.setAttribute(
+        "aria-label",
+        `Gratter la carte ${label.toLocaleLowerCase("fr-FR")} pour révéler la date`
+      );
 
-    tick();
-    setInterval(tick, 1000);
+      const bounds = canvas.getBoundingClientRect();
+      const pixelRatio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(bounds.width * pixelRatio);
+      canvas.height = Math.round(bounds.height * pixelRatio);
+      const context = canvas.getContext("2d");
+      context.scale(pixelRatio, pixelRatio);
+      paintCover(context, bounds.width, bounds.height);
+
+      let isDrawing = false;
+      let activePointerId = null;
+      let lastPoint = null;
+      let progressChecks = 0;
+      let isRevealed = false;
+
+      function getPoint(event) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      }
+
+      function scratchAt(point) {
+        context.globalCompositeOperation = "destination-out";
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        context.lineWidth = 48;
+        if (lastPoint) {
+          context.beginPath();
+          context.moveTo(lastPoint.x, lastPoint.y);
+          context.lineTo(point.x, point.y);
+          context.stroke();
+        }
+        context.beginPath();
+        context.arc(point.x, point.y, 24, 0, Math.PI * 2);
+        context.fill();
+        context.globalCompositeOperation = "source-over";
+        lastPoint = point;
+
+        progressChecks += 1;
+        if (progressChecks % 8 !== 0) return;
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        let sampled = 0;
+        for (let i = 3; i < pixels.length; i += 4 * 12) {
+          sampled += 1;
+          if (pixels[i] < 32) transparent += 1;
+        }
+        if (sampled && transparent / sampled >= 0.4) revealCard();
+      }
+
+      function revealCard() {
+        if (isRevealed) return;
+        isRevealed = true;
+        const moveFocus = document.activeElement === canvas;
+        canvas.classList.add("is-cleared");
+        setTimeout(() => {
+          canvas.hidden = true;
+          value.removeAttribute("aria-hidden");
+          if (moveFocus) {
+            value.tabIndex = -1;
+            value.focus({ preventScroll: true });
+          }
+        }, 560);
+
+        revealedCount += 1;
+        if (revealedCount === items.length) {
+          instruction.textContent = "La date est dévoilée !";
+          status.textContent = hasTime ? `Heure : ${timeDisplay}` : "À très bientôt !";
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        event.preventDefault();
+        isDrawing = true;
+        activePointerId = event.pointerId;
+        canvas.setPointerCapture(event.pointerId);
+        scratchAt(getPoint(event));
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (!isDrawing || event.pointerId !== activePointerId) return;
+        scratchAt(getPoint(event));
+      });
+      const stopDrawing = (event) => {
+        if (event.pointerId !== activePointerId) return;
+        isDrawing = false;
+        activePointerId = null;
+        lastPoint = null;
+      };
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+      canvas.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        revealCard();
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -624,7 +715,7 @@
     await loadEnvOverrides();
     hydrateFromConfig();
     initEnvelopeAndAudio();
-    initCountdown();
+    initDateReveal();
     initScrollReveals();
     initRsvpModal();
   });

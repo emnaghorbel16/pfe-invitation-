@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Soutenance PFE — wiem hnia | ENIS 2026–2027</title>
+  <title>Ma Soutenance PFE — wiem hnia | FSS 2026–2027</title>
   <meta name="description"
-    content="Invitation digitale à la soutenance de Projet de Fin d'Études d'wiem hnia à l'École Nationale d'Ingénieurs de Sfax (ENIS) — 2026–2027." />
+    content="Invitation digitale à la soutenance de Projet de Fin d'Études d'wiem hnia à l'École Nationale d'Ingénieurs de Sfax (FSS) — 2026–2027." />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23690D24' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23FAF7F0'%3EEG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/fonts.css" />
@@ -76,7 +76,7 @@
           <div class="hero-overlay-content">
             <h1 id="heroTitle" class="hero-kicker reveal">Ma Soutenance PFE</h1>
             <div id="heroInstitution" class="hero-meta-pill reveal">
-              ENIS • Sfax • 2026–2027
+              FSS • Sfax • 2026–2027
             </div>
             <p id="heroDateLine" class="hero-date-line reveal">
               Date à confirmer • Heure à confirmer
@@ -121,41 +121,56 @@
         </div>
       </section>
 
-      <!-- 3. COMPTE À REBOURS (wiem2/ rec2487446093) -->
-      <section class="countdown-section" id="countdown">
-        <h2 class="section-script-title reveal">La Soutenance Commence Dans</h2>
+      <!-- 3. DATE À GRATTER -->
+      <section class="date-reveal-section" id="date-reveal">
+        <h2 class="section-script-title reveal">La Date de la Soutenance</h2>
+        <p class="date-reveal-instruction reveal">
+          Grattez les cartes pour découvrir la date
+        </p>
 
-        <div id="countdownContainer" class="countdown-box" aria-live="polite">
-          <div class="time-block" id="tb-days">
-            <div class="number-wrap">
-              <div class="cd-number" id="days">--</div>
+        <div class="date-scratch-grid" id="dateScratchGrid">
+          <div class="date-scratch-item reveal">
+            <div class="date-scratch-card">
+              <span class="date-scratch-value" data-date-part="day" aria-hidden="true">--</span>
+              <canvas
+                class="date-scratch-cover"
+                data-date-part="day"
+                role="button"
+                tabindex="0"
+                aria-label="Gratter pour découvrir le jour"
+              ></canvas>
             </div>
-            <div class="cd-label">Jours</div>
+            <span class="date-scratch-label">Jour</span>
           </div>
-          <div class="cd-sep sep1">:</div>
-          <div class="time-block" id="tb-hours">
-            <div class="number-wrap">
-              <div class="cd-number" id="hours">--</div>
+          <div class="date-scratch-item reveal">
+            <div class="date-scratch-card">
+              <span class="date-scratch-value" data-date-part="month" aria-hidden="true">--</span>
+              <canvas
+                class="date-scratch-cover"
+                data-date-part="month"
+                role="button"
+                tabindex="0"
+                aria-label="Gratter pour découvrir le mois"
+              ></canvas>
             </div>
-            <div class="cd-label">Heures</div>
+            <span class="date-scratch-label">Mois</span>
           </div>
-          <div class="cd-sep sep2">:</div>
-          <div class="time-block" id="tb-mins">
-            <div class="number-wrap">
-              <div class="cd-number" id="minutes">--</div>
+          <div class="date-scratch-item reveal">
+            <div class="date-scratch-card">
+              <span class="date-scratch-value" data-date-part="year" aria-hidden="true">----</span>
+              <canvas
+                class="date-scratch-cover"
+                data-date-part="year"
+                role="button"
+                tabindex="0"
+                aria-label="Gratter pour découvrir l'année"
+              ></canvas>
             </div>
-            <div class="cd-label">Minutes</div>
-          </div>
-          <div class="cd-sep sep3">:</div>
-          <div class="time-block" id="tb-secs">
-            <div class="number-wrap">
-              <div class="cd-number" id="seconds">--</div>
-            </div>
-            <div class="cd-label">Secondes</div>
+            <span class="date-scratch-label">Année</span>
           </div>
         </div>
 
-        <p id="countdownStatus" class="countdown-status"></p>
+        <p id="dateRevealStatus" class="date-reveal-status" aria-live="polite"></p>
       </section>
 
       <!-- 4. PROGRAMME DE LA JOURNÉE (wiem2/ rec2487446103) -->
@@ -187,13 +202,13 @@
         <img src="assets/decorations/ornament-center.png" alt="" class="ornament-center reveal" />
 
         <p id="venueName" class="venue-name reveal">
-          École Nationale d'Ingénieurs de Sfax (ENIS)
+          École Nationale d'Ingénieurs de Sfax (FSS)
         </p>
         <p id="venueRoom" class="venue-room reveal">
           Amphithéâtre / Salle à confirmer
         </p>
         <p id="venueAddress" class="venue-address reveal">
-          Campus ENIS, Sfax — Tunisie
+          Campus FSS, Sfax — Tunisie
         </p>
 
         <div class="venue-illustration-stage reveal reveal--zoom">
@@ -203,15 +218,15 @@
           <img src="assets/decorations/petal-1.png" alt="" class="floating-petal petal-4" />
           <img src="assets/decorations/petal-2.png" alt="" class="floating-petal petal-5" />
           <img src="assets/decorations/petal-3.png" alt="" class="floating-petal petal-6" />
-          <img src="assets/images/enis-venue.png" alt="Illustration de l'École Nationale d'Ingénieurs de Sfax"
+          <img src="assets/images/FSS-venue.png" alt="Illustration de l'École Nationale d'Ingénieurs de Sfax"
             class="venue-sketch" />
         </div>
       </section>
 
-      <section class="map-section" aria-label="Carte d'accès ENIS">
+      <section class="map-section" aria-label="Carte d'accès FSS">
         <img src="assets/decorations/map-divider.png" alt="" class="map-divider reveal" />
         <div class="map-frame reveal">
-          <iframe id="venueMapIframe" title="Localisation École Nationale d'Ingénieurs de Sfax (ENIS)" loading="lazy"
+          <iframe id="venueMapIframe" title="Localisation École Nationale d'Ingénieurs de Sfax (FSS)" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <img src="assets/decorations/map-divider.png" alt="" class="map-divider map-divider--bottom reveal" />
@@ -276,13 +291,13 @@
           </h2>
           <p id="footerSignature" class="footer-signature">wiem hnia</p>
           <p id="footerInstitution" class="footer-institution">
-            École Nationale d'Ingénieurs de Sfax (ENIS) • 2026–2027
+            École Nationale d'Ingénieurs de Sfax (FSS) • 2026–2027
           </p>
         </div>
 
         <div class="footer-photo-wrap">
           <div class="footer-top-fade"></div>
-          <img src="assets/images/footer-graduate.jpg" alt="wiem hnia — Soutenance PFE ENIS" class="footer-photo" />
+          <img src="assets/images/footer-graduate.jpg" alt="wiem hnia — Soutenance PFE FSS" class="footer-photo" />
           <img src="assets/decorations/torn-paper-footer.png" alt="" class="footer-torn-bottom" />
         </div>
 
