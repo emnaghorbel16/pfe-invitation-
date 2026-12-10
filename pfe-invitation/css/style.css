@@ -707,6 +707,12 @@ button {
   font-family: var(--font-num);
   font-size: clamp(28px, 7vw, 48px);
   line-height: 1.1;
+  filter: blur(6px);
+  transition: filter 0.55s ease;
+}
+
+.date-scratch-value.is-revealed {
+  filter: blur(0);
 }
 
 .date-scratch-value[data-date-part="month"] {
@@ -746,6 +752,13 @@ button {
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .date-scratch-value,
+  .date-scratch-cover {
+    transition: none;
+  }
+}
+
 .date-scratch-label {
   display: block;
   margin-top: 11px;
@@ -763,12 +776,6 @@ button {
   font-family: var(--font-serif);
   font-size: 14px;
   font-style: italic;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .date-scratch-cover {
-    transition: none;
-  }
 }
 
 /* ============================================================================

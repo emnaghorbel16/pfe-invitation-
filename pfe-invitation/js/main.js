@@ -350,21 +350,7 @@
 
     const items = Array.from(grid.querySelectorAll(".date-scratch-item"));
     if (!dateParts) {
-      items.forEach((item) => {
-        const value = item.querySelector(".date-scratch-value");
-        const canvas = item.querySelector(".date-scratch-cover");
-        if (value) {
-          value.textContent = "—";
-          value.removeAttribute("aria-hidden");
-        }
-        if (canvas) {
-          canvas.hidden = true;
-          canvas.tabIndex = -1;
-        }
-      });
       instruction.textContent = "La date sera révélée dès sa confirmation.";
-      status.textContent = "";
-      return;
     }
 
     let revealedCount = 0;
@@ -374,13 +360,13 @@
 
     function paintCover(ctx, width, height) {
       const gradient = ctx.createLinearGradient(0, 0, width, height);
-      gradient.addColorStop(0, "#e9dec8");
-      gradient.addColorStop(0.48, "#d8c6a4");
-      gradient.addColorStop(1, "#eee3cf");
+      gradient.addColorStop(0, "rgba(110, 17, 42, 0.8)");
+      gradient.addColorStop(0.48, "rgba(139, 34, 61, 0.76)");
+      gradient.addColorStop(1, "rgba(92, 12, 33, 0.82)");
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
-      ctx.strokeStyle = "rgba(255, 252, 244, 0.36)";
+      ctx.strokeStyle = "rgba(255, 240, 233, 0.24)";
       ctx.lineWidth = 2;
       for (let x = -height; x < width + height; x += 18) {
         ctx.beginPath();
@@ -389,13 +375,7 @@
         ctx.stroke();
       }
 
-      ctx.fillStyle = "rgba(105, 13, 36, 0.38)";
-      ctx.font = "600 11px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("GRATTEZ ICI", width / 2, height / 2);
-
-      ctx.strokeStyle = "rgba(255, 252, 244, 0.65)";
+      ctx.strokeStyle = "rgba(255, 240, 233, 0.65)";
       ctx.lineWidth = 1;
       ctx.strokeRect(1, 1, width - 2, height - 2);
     }
@@ -404,8 +384,8 @@
       const value = item.querySelector(".date-scratch-value");
       const canvas = item.querySelector(".date-scratch-cover");
       const part = canvas?.dataset.datePart;
-      const dateValue = dateParts[part];
-      if (!dateValue || !value || !canvas) return;
+      const dateValue = dateParts?.[part] || "—";
+      if (!value || !canvas) return;
 
       value.textContent = dateValue;
       value.setAttribute("aria-hidden", "true");
@@ -466,6 +446,7 @@
       function revealCard() {
         if (isRevealed) return;
         isRevealed = true;
+        value.classList.add("is-revealed");
         const moveFocus = document.activeElement === canvas;
         canvas.classList.add("is-cleared");
         setTimeout(() => {
@@ -479,8 +460,14 @@
 
         revealedCount += 1;
         if (revealedCount === items.length) {
-          instruction.textContent = "La date est dévoilée !";
-          status.textContent = hasTime ? `Heure : ${timeDisplay}` : "À très bientôt !";
+          instruction.textContent = dateParts
+            ? "La date est dévoilée !"
+            : "La date reste à confirmer.";
+          status.textContent = hasTime
+            ? `Heure : ${timeDisplay}`
+            : dateParts
+              ? "À très bientôt !"
+              : "";
         }
       }
 
