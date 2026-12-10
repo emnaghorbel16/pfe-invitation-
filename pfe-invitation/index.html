@@ -42,32 +42,45 @@
   </button>
 
   <!-- ======================================================================
-       1. OUVERTURE ENVELOPPE (ARCHITECTURE wiem/ DOLCE VITA)
+       1. OUVERTURE ENVELOPPE (IDENTIQUE À THE SACRED GARDEN)
        ====================================================================== -->
-  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Ouverture de l'invitation">
-    <div class="envelope-backdrop-veil"></div>
-    <div class="envelope-stage">
-      <img src="assets/decorations/env-left.png" alt="" class="env-flap env-flap--left" />
-      <img src="assets/decorations/env-right.png" alt="" class="env-flap env-flap--right" />
-      <img src="assets/decorations/env-bottom.png" alt="" class="env-flap env-flap--bottom" />
-      <img src="assets/decorations/env-top.png" alt="" class="env-flap env-flap--top" />
+  <div
+    id="weiOverlay"
+    class="wei-overlay"
+    role="button"
+    tabindex="0"
+    aria-label="Appuyer pour ouvrir l'invitation de soutenance PFE"
+  >
+    <div class="wei-card-stage">
+      <img
+        id="weiImg"
+        src="assets/decorations/envelope-closed.jpg"
+        alt="Enveloppe gaufrée avec sceau EG"
+        draggable="false"
+      />
+      <div id="weiTapWrap">
+        <div class="wei-chevron" aria-hidden="true"></div>
+        <div id="weiTapLabel">Appuyer pour ouvrir</div>
+      </div>
+    </div>
+  </div>
 
-      <button
-        type="button"
-        id="envelopeTrigger"
-        class="envelope-trigger"
-        aria-label="Cliquer pour ouvrir l'invitation de soutenance PFE"
-      >
-        <div class="env-seal-wrap">
-          <img
-            src="assets/decorations/wax-seal-open.png"
-            alt="Sceau de cire EG"
-            class="env-seal-img"
-          />
-        </div>
-        <span class="env-hint">Cliquer pour ouvrir</span>
-        <span class="env-subhint">Emna Ghorbel • ENIS</span>
-      </button>
+  <!-- Séquence d'ouverture lumineuse (style The Sacred Garden) -->
+  <div id="weiVideoWrap" class="wei-video-wrap" aria-hidden="true">
+    <div class="wei-open-stage">
+      <img
+        src="assets/decorations/envelope-inner.jpg"
+        alt=""
+        class="wei-inner-img"
+        draggable="false"
+      />
+      <div class="wei-golden-glow"></div>
+      <img
+        src="assets/decorations/envelope-top-flap.png"
+        alt=""
+        class="wei-top-flap"
+        draggable="false"
+      />
     </div>
   </div>
 
@@ -80,11 +93,22 @@
       <!-- 2. HERO + LETTRE D'ACCUEIL -->
       <section class="hero-section" id="hero">
         <div class="hero-visual-frame">
-          <img
-            src="assets/images/hero-graduation.jpg"
-            alt="Soutenance PFE Emna Ghorbel"
-            class="hero-bg-photo"
-          />
+          <video
+            id="heroBackgroundVideo"
+            class="hero-bg-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          >
+            <source
+              id="heroBackgroundVideoSource"
+              src="assets/images/Italian_villa_terrace_202604231419 (1).MP4"
+              type="video/mp4"
+            />
+          </video>
           <div class="hero-veil"></div>
 
           <div class="hero-overlay-content">

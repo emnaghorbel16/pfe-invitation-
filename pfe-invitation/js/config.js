@@ -8,15 +8,19 @@
 window.INVITATION_CONFIG = {
   // --- Informations personnelles ---
   candidate: {
-    firstName: "Emna",
-    lastName: "Ghorbel",
-    fullName: "EMNA GHORBEL",
-    monogram: "EG",
+    firstName: "WIEM",
+    lastName: "Hnia ",
+    fullName: "WIEM HNIA",
+    monogram: "WH",
+  },
+  images: {
+    openingEnvelope: "assets/decorations/envelope-closed.jpg",
+    heroBackgroundVideo: "assets/images/Italian_villa_terrace_202604231419 (1).MP4",
   },
   title: "Ma Soutenance PFE",
   subtitle: "Projet de Fin d'Études",
-  institution: "École Nationale d'Ingénieurs de Sfax (ENIS)",
-  institutionShort: "ENIS • Sfax",
+  institution: "faculté de science sfax",
+  institutionShort: "FSS • Sfax",
   academicYear: "2026–2027",
 
   // --- Date et Heure de la soutenance (à compléter dès confirmation) ---
@@ -31,9 +35,9 @@ window.INVITATION_CONFIG = {
 
   // --- Lieu de la soutenance ---
   venue: {
-    name: "École Nationale d'Ingénieurs de Sfax (ENIS)",
+    name: "Faculté de Science de Sfax (FSS)",
     room: "Amphithéâtre / Salle à confirmer",
-    addressLine: "Campus ENIS, Sfax — Tunisie",
+    addressLine: "Campus FSS, Sfax — Tunisie",
     mapEmbedUrl:
       "https://www.google.com/maps?q=%C3%89cole+Nationale+d'Ing%C3%A9nieurs+de+Sfax+(ENIS)&output=embed",
     mapDirectUrl:
@@ -80,6 +84,6 @@ window.INVITATION_CONFIG = {
   // --- Pied de page ---
   footer: {
     closingLine: "Au plaisir de vous y retrouver !",
-    signature: "Emna Ghorbel",
+    signature: "WIEM HNIA",
   },
 };

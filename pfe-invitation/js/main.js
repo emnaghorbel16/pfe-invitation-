@@ -33,6 +33,8 @@
     if (has("CANDIDATE_LAST_NAME")) cfg.candidate.lastName = env.CANDIDATE_LAST_NAME;
     if (has("CANDIDATE_FULL_NAME")) cfg.candidate.fullName = env.CANDIDATE_FULL_NAME;
     if (has("CANDIDATE_MONOGRAM")) cfg.candidate.monogram = env.CANDIDATE_MONOGRAM;
+    if (has("OPENING_ENVELOPE_IMAGE")) cfg.images.openingEnvelope = env.OPENING_ENVELOPE_IMAGE;
+    if (has("HERO_BACKGROUND_VIDEO")) cfg.images.heroBackgroundVideo = env.HERO_BACKGROUND_VIDEO;
 
     if (has("INVITATION_TITLE")) cfg.title = env.INVITATION_TITLE;
     if (has("INVITATION_SUBTITLE")) cfg.subtitle = env.INVITATION_SUBTITLE;
@@ -106,6 +108,21 @@
       const el = document.getElementById(id);
       if (el && typeof value === "string") el.textContent = value;
     };
+
+    const openingEnvelopeImage = document.getElementById("weiImg");
+    if (openingEnvelopeImage && cfg.images?.openingEnvelope) {
+      openingEnvelopeImage.src = cfg.images.openingEnvelope;
+    }
+
+    const heroVideoSource = document.getElementById("heroBackgroundVideoSource");
+    const heroVideo = document.getElementById("heroBackgroundVideo");
+    if (heroVideoSource && cfg.images?.heroBackgroundVideo) {
+      const sourceUrl = new URL(cfg.images.heroBackgroundVideo, document.baseURI).href;
+      if (heroVideoSource.src !== sourceUrl) {
+        heroVideoSource.src = cfg.images.heroBackgroundVideo;
+        heroVideo?.load();
+      }
+    }
 
     setText("heroTitle", cfg.title || "Ma Soutenance PFE");
     setText(
@@ -197,11 +214,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Ouverture de l'enveloppe (wiem/) + Audio
+     2. Ouverture de l'enveloppe (identique à The Sacred Garden - wiem2/) + Audio
      ------------------------------------------------------------------------ */
   function initEnvelopeAndAudio() {
-    const overlay = document.getElementById("envelopeOverlay");
-    const trigger = document.getElementById("envelopeTrigger");
+    const overlay = document.getElementById("weiOverlay");
+    const videoWrap = document.getElementById("weiVideoWrap");
     const audio = document.getElementById("invitationAudio");
     const audioControl = document.getElementById("audioControl");
     const iconPause = document.getElementById("iconPause");
@@ -209,6 +226,13 @@
     const replayBtn = document.getElementById("replayEnvelopeBtn");
 
     let isOpened = false;
+    let audioUnlocked = false;
+    let timers = [];
+
+    function clearSeqTimers() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+    }
 
     function syncAudioIcons() {
       if (!audio || !iconPause || !iconPlay) return;
@@ -223,37 +247,82 @@
       }
     }
 
-    function openEnvelope() {
-      if (isOpened) return;
-      isOpened = true;
+    // Déblocage silencieux sur mobile (Android / Samsung Internet)
+    function unlockAudio() {
+      if (audioUnlocked || !audio) return;
+      audioUnlocked = true;
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+        }).catch(() => {});
+      }
+    }
 
-      overlay.classList.add("is-opening");
+    function endSequence() {
+      if (!videoWrap) return;
+      videoWrap.classList.remove("wei-video-in");
+      videoWrap.classList.add("wei-video-out");
       document.body.classList.remove("envelope-locked");
 
+      if (audioControl) {
+        audioControl.classList.add("is-visible");
+      }
+
+      document.querySelectorAll(".hero-section .reveal").forEach((el) => {
+        el.classList.add("is-visible");
+      });
+
+      timers.push(
+        setTimeout(() => {
+          videoWrap.classList.add("is-hidden");
+          videoWrap.classList.remove("is-animating", "wei-video-out");
+        }, 1400)
+      );
+    }
+
+    function startOpeningSequence() {
+      if (isOpened) return;
+      isOpened = true;
+      clearSeqTimers();
+
+      // 1. Fondu sortant de l'enveloppe fermée (1.4s comme The Sacred Garden)
+      overlay?.classList.add("is-fading");
+      timers.push(
+        setTimeout(() => {
+          overlay?.classList.add("is-hidden");
+        }, 1400)
+      );
+
+      // 2. Apparition de la séquence d'ouverture lumineuse + soulèvement du rabat
+      if (videoWrap) {
+        videoWrap.classList.remove("is-hidden", "wei-video-out", "is-animating");
+        void videoWrap.offsetWidth;
+        videoWrap.classList.add("wei-video-in", "is-animating");
+      }
+
+      // 3. Démarrage simultané de la musique
       if (audio) {
-        audio.volume = 0.55;
+        audio.volume = 0.65;
         audio
           .play()
           .then(syncAudioIcons)
           .catch(() => syncAudioIcons());
       }
-      if (audioControl) {
-        audioControl.classList.add("is-visible");
-      }
 
-      // Déclencher les animations d'entrée du hero
-      setTimeout(() => {
-        document.querySelectorAll(".hero-section .reveal").forEach((el) => {
-          el.classList.add("is-visible");
-        });
-      }, 650);
-
-      setTimeout(() => {
-        overlay.classList.add("is-hidden");
-      }, 2350);
+      // 4. Fondu final vers le Hero (~0.8s avant la fin de la séquence)
+      timers.push(setTimeout(endSequence, 3400));
     }
 
-    trigger?.addEventListener("click", openEnvelope);
+    overlay?.addEventListener("touchstart", unlockAudio, { passive: true });
+    overlay?.addEventListener("click", startOpeningSequence);
+    overlay?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startOpeningSequence();
+      }
+    });
 
     audioControl?.addEventListener("click", () => {
       if (!audio) return;
@@ -266,9 +335,12 @@
     });
 
     replayBtn?.addEventListener("click", () => {
+      clearSeqTimers();
       window.scrollTo({ top: 0, behavior: "smooth" });
       isOpened = false;
-      overlay.classList.remove("is-hidden", "is-opening");
+      overlay?.classList.remove("is-hidden", "is-fading");
+      videoWrap?.classList.add("is-hidden");
+      videoWrap?.classList.remove("wei-video-in", "wei-video-out", "is-animating");
       document.body.classList.add("envelope-locked");
     });
   }
