@@ -130,8 +130,6 @@
     if (has("RSVP_SUBTITLE")) cfg.rsvp.subtitle = env.RSVP_SUBTITLE;
     if (has("RSVP_MODAL_TITLE")) cfg.rsvp.modalTitle = env.RSVP_MODAL_TITLE;
     if (has("RSVP_CONTACT_EMAIL")) cfg.rsvp.contactEmail = env.RSVP_CONTACT_EMAIL;
-    // NOUVEAU : numéro WhatsApp qui reçoit les réponses (indicatif pays, sans + ni espaces)
-    if (has("RSVP_WHATSAPP_NUMBER")) cfg.rsvp.whatsappNumber = env.RSVP_WHATSAPP_NUMBER;
 
     if (has("FOOTER_CLOSING_LINE")) cfg.footer.closingLine = env.FOOTER_CLOSING_LINE;
     if (has("FOOTER_SIGNATURE")) cfg.footer.signature = env.FOOTER_SIGNATURE;
@@ -627,7 +625,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Modale & Formulaire RSVP + envoi par WhatsApp
+     5. Modale & Formulaire RSVP (wiem2/ rec2487446233)
      ------------------------------------------------------------------------ */
   function initRsvpModal() {
     const modal = document.getElementById("rsvpModal");
@@ -640,64 +638,11 @@
     const savedBadge = document.getElementById("rsvpSavedBadge");
 
     const nameInput = document.getElementById("rsvpName");
+    const contactInput = document.getElementById("rsvpContact");
+    const guestsSelect = document.getElementById("rsvpGuests");
     const messageInput = document.getElementById("rsvpMessage");
     const nameError = document.getElementById("rsvpNameError");
     const attendError = document.getElementById("rsvpAttendError");
-
-    /* ---- WhatsApp ---- */
-
-    // Construit le lien wa.me avec le message pré-rempli
-    function buildWhatsAppUrl(payload) {
-      const number = String(cfg.rsvp?.whatsappNumber || "21625807677").replace(/\D/g, "");
-      if (!number) return "";
-
-      const lines = [
-        `*Réponse RSVP – ${cfg.title || "Invitation"}*`,
-        "",
-        `👤 Nom : ${payload.name}`,
-        `✅ Présence : ${payload.attending === "yes" ? "Je serai présent(e)" : "Je ne pourrai pas venir"
-        }`,
-      ];
-      if (payload.message) lines.push(`💬 Message : ${payload.message}`);
-
-      return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
-    }
-
-    // Récupère (ou crée automatiquement) le bouton de secours dans la boîte de succès
-    function ensureWhatsAppLink() {
-      let link = document.getElementById("rsvpWhatsappLink");
-      if (!link && successBox) {
-        link = document.createElement("a");
-        link.id = "rsvpWhatsappLink";
-        link.className = "btn";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.style.cssText =
-          "display:none;margin-top:14px;text-align:center;text-decoration:none;";
-        link.textContent =
-          getCopy("TEXT_RSVP_WHATSAPP_BUTTON") || "Envoyer ma réponse sur WhatsApp";
-        successBox.appendChild(link);
-      }
-      return link;
-    }
-
-    function sendToWhatsApp(payload) {
-      const waUrl = buildWhatsAppUrl(payload);
-      const waLink = ensureWhatsAppLink();
-
-      if (waLink) {
-        if (waUrl) {
-          waLink.href = waUrl;
-          waLink.style.display = "inline-block";
-        } else {
-          waLink.style.display = "none";
-        }
-      }
-      // Ouverture automatique (le bouton sert de secours si le navigateur la bloque)
-      if (waUrl) window.open(waUrl, "_blank", "noopener");
-    }
-
-    /* ---- Fin WhatsApp ---- */
 
     function updateSavedBadge(data) {
       if (!savedBadge) return;
@@ -726,6 +671,8 @@
     function populateFromSaved(data) {
       if (!data || !form) return;
       if (nameInput) nameInput.value = data.name || "";
+      if (contactInput) contactInput.value = data.contact || "";
+      if (guestsSelect) guestsSelect.value = data.guests || "1";
       if (messageInput) messageInput.value = data.message || "";
       const radio = form.querySelector(
         `input[name="attending"][value="${data.attending}"]`
@@ -790,7 +737,9 @@
 
       const payload = {
         name,
+        contact: (contactInput?.value || "").trim(),
         attending: attendingEl.value,
+        guests: guestsSelect?.value || "1",
         message: (messageInput?.value || "").trim(),
         savedAt: new Date().toISOString(),
       };
@@ -804,20 +753,20 @@
       updateSavedBadge(payload);
       form.style.display = "none";
       if (successText) {
+        const guestCount = Number(payload.guests);
         successText.textContent =
           payload.attending === "yes"
-            ? formatCopy("TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE", {
-              name: payload.name,
-              guestCount: "1",
-            })
+            ? formatCopy(
+              guestCount > 1
+                ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
+                : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
+              { name: payload.name, guestCount: String(guestCount) }
+            )
             : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
               name: payload.name,
             });
       }
       successBox?.classList.add("is-visible");
-
-      // Envoi de la réponse par WhatsApp
-      sendToWhatsApp(payload);
     });
 
     updateSavedBadge(loadSaved());
