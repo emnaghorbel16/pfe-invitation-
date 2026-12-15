@@ -21,7 +21,7 @@ window.INVITATION_ENV = {
   "VENUE_MAP_DIRECT_URL": "https://www.google.com/maps?q=Facult%C3%A9+des+Sciences+de+Sfax&output=embed",
   "WELCOME_HEADLINE": "Une Étape Vers l'Avenir",
   "WELCOME_SUBHEADLINE": "soutenance de master  de recherche ",
-  "WELCOME_MESSAGE": "Chers parents, chers professeurs, chers amis,\n\nAprès des années d'études, de défis et de passion à l'FSS, j'ai l'immense joie de vous convier à la soutenance de mon Projet de Fin d'Études. Votre présence et votre soutien rendront ce moment inoubliable.",
+  "WELCOME_MESSAGE": "Chers parents, chers professeurs, chers amis,\n\nAprès des années d'études, de défis et de passion à l'FSS, j'ai l'immense joie de vous convier à la soutenance de mon Projet de master de recherche . Votre présence et votre soutien rendront ce moment inoubliable.",
   "DRESS_CODE_TITLE": "Tenue Souhaitée",
   "DRESS_CODE_TEXT": "Une tenue chic et élégante est la bienvenue. Des touches bordeaux, ivoire, champagne ou dorées s'accorderont harmonieusement à l'atmosphère de cette journée.",
   "GUEST_NOTE_TITLE": "Note aux Invités",
