@@ -317,7 +317,7 @@
         p.then(() => {
           audio.pause();
           audio.currentTime = 0;
-        }).catch(() => {});
+        }).catch(() => { });
       }
     }
 
@@ -388,7 +388,7 @@
     audioControl?.addEventListener("click", () => {
       if (!audio) return;
       if (audio.paused) {
-        audio.play().then(syncAudioIcons).catch(() => {});
+        audio.play().then(syncAudioIcons).catch(() => { });
       } else {
         audio.pause();
         syncAudioIcons();
@@ -420,9 +420,9 @@
     let dateParts = null;
 
     if (match) {
-      const year = Number(match[1]);
-      const month = Number(match[2]);
-      const day = Number(match[3]);
+      const year = 2026;
+      const month = 12;
+      const day = 17;
       const date = new Date(Date.UTC(year, month - 1, day));
       if (
         date.getUTCFullYear() === year &&
@@ -757,14 +757,14 @@
         successText.textContent =
           payload.attending === "yes"
             ? formatCopy(
-                guestCount > 1
-                  ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
-                  : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
-                { name: payload.name, guestCount: String(guestCount) }
-              )
+              guestCount > 1
+                ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
+                : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
+              { name: payload.name, guestCount: String(guestCount) }
+            )
             : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
-                name: payload.name,
-              });
+              name: payload.name,
+            });
       }
       successBox?.classList.add("is-visible");
     });
