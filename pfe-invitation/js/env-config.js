@@ -32,11 +32,7 @@ window.INVITATION_ENV = {
   "RSVP_CONTACT_EMAIL": "",
   "FOOTER_CLOSING_LINE": "Au plaisir de vous y retrouver !",
   "FOOTER_SIGNATURE": "wiem hnia",
-  "COLOR_BURGUNDY": "#690D24",
-  "COLOR_DARK_BURGUNDY": "#450817",
-  "COLOR_IVORY": "#FAF7F0",
-  "COLOR_CHAMPAGNE": "#F3E4CC",
-  "COLOR_GOLD": "#D4AF37",
+
   "TEXT_PAGE_TITLE_TEMPLATE": "{title} — {candidate} | {institutionShort} {year}",
   "TEXT_PAGE_DESCRIPTION_TEMPLATE": "Invitation digitale à la soutenance de {subtitle} de {candidate} à {institution} — {year}.",
   "TEXT_AUDIO_PAUSE_LABEL": "Mettre la musique en pause",
