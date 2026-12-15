@@ -640,8 +640,6 @@
     const savedBadge = document.getElementById("rsvpSavedBadge");
 
     const nameInput = document.getElementById("rsvpName");
-    const contactInput = document.getElementById("rsvpContact");
-    const guestsSelect = document.getElementById("rsvpGuests");
     const messageInput = document.getElementById("rsvpMessage");
     const nameError = document.getElementById("rsvpNameError");
     const attendError = document.getElementById("rsvpAttendError");
@@ -660,10 +658,6 @@
         `✅ Présence : ${payload.attending === "yes" ? "Je serai présent(e)" : "Je ne pourrai pas venir"
         }`,
       ];
-      if (payload.attending === "yes") {
-        lines.push(`👥 Nombre de personnes : ${payload.guests}`);
-      }
-      if (payload.contact) lines.push(`📞 Contact : ${payload.contact}`);
       if (payload.message) lines.push(`💬 Message : ${payload.message}`);
 
       return `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -732,8 +726,6 @@
     function populateFromSaved(data) {
       if (!data || !form) return;
       if (nameInput) nameInput.value = data.name || "";
-      if (contactInput) contactInput.value = data.contact || "";
-      if (guestsSelect) guestsSelect.value = data.guests || "1";
       if (messageInput) messageInput.value = data.message || "";
       const radio = form.querySelector(
         `input[name="attending"][value="${data.attending}"]`
@@ -798,9 +790,7 @@
 
       const payload = {
         name,
-        contact: (contactInput?.value || "").trim(),
         attending: attendingEl.value,
-        guests: guestsSelect?.value || "1",
         message: (messageInput?.value || "").trim(),
         savedAt: new Date().toISOString(),
       };
@@ -814,15 +804,12 @@
       updateSavedBadge(payload);
       form.style.display = "none";
       if (successText) {
-        const guestCount = Number(payload.guests);
         successText.textContent =
           payload.attending === "yes"
-            ? formatCopy(
-              guestCount > 1
-                ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
-                : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
-              { name: payload.name, guestCount: String(guestCount) }
-            )
+            ? formatCopy("TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE", {
+              name: payload.name,
+              guestCount: "1",
+            })
             : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
               name: payload.name,
             });

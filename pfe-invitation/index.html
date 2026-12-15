@@ -285,14 +285,20 @@
           <div id="rsvpNameError" class="form-error" aria-live="polite"></div>
         </div>
 
-        <div class="form-group">
-          <label for="rsvpContact" class="form-label" data-env-text="TEXT_RSVP_CONTACT_LABEL"></label>
-          <input type="text" id="rsvpContact" name="contact" class="form-input"
-            data-env-placeholder="TEXT_RSVP_CONTACT_PLACEHOLDER" />
-        </div>
+
 
         <div class="form-group">
-
+          <span class="form-label" data-env-text="TEXT_RSVP_ATTENDING_LABEL"></span>
+          <div class="radio-group" role="radiogroup" data-env-aria-label="TEXT_RSVP_RADIO_GROUP_ARIA_LABEL">
+            <label class="radio-option">
+              <input type="radio" name="attending" value="yes" />
+              <span data-env-text="TEXT_RSVP_ATTENDING_YES_LABEL"></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="attending" value="no" />
+              <span data-env-text="TEXT_RSVP_ATTENDING_NO_LABEL"></span>
+            </label>
+          </div>
           <div id="rsvpAttendError" class="form-error" aria-live="polite"></div>
         </div>
 
