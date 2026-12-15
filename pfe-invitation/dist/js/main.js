@@ -760,13 +760,16 @@
         if (submitBtn) submitBtn.disabled = true;
 
         // Enregistrement dans Supabase
-        const { error } = await supabaseClient
+
+        // Enregistrement dans Supabase
+        const { error } = await window.supabaseClient
           .from("rsvp")
           .insert({
             nom: payload.name,
             presence: payload.attending === "yes",
             message: payload.message
           });
+
 
         if (error) {
           console.error("Erreur Supabase :", error);
