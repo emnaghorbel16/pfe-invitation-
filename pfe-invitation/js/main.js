@@ -648,7 +648,7 @@
 
     // Construit le lien wa.me avec le message pré-rempli
     function buildWhatsAppUrl(payload) {
-      const number = String(cfg.rsvp?.whatsappNumber || "").replace(/\D/g, "");
+      const number = String(cfg.rsvp?.whatsappNumber || "21625807677").replace(/\D/g, "");
       if (!number) return "";
 
       const lines = [

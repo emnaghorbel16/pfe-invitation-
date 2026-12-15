@@ -88,7 +88,7 @@ window.INVITATION_ENV = {
   "TEXT_RSVP_ATTENDING_YES_LABEL": "J'accepte avec grand plaisir",
   "TEXT_RSVP_ATTENDING_NO_LABEL": "Je ne pourrai malheureusement pas assister",
   "TEXT_RSVP_GUEST_COUNT_LABEL": "Nombre de personnes",
-  "TEXT_RSVP_GUEST_OPTION_ONE": "1 personne",
+
   "TEXT_RSVP_GUEST_OPTION_TWO": "2 personnes",
   "TEXT_RSVP_GUEST_OPTION_THREE": "3 personnes",
   "TEXT_RSVP_GUEST_OPTION_FOUR": "4 personnes ou plus",
