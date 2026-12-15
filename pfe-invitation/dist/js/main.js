@@ -713,13 +713,18 @@
       if (form) form.style.display = "block";
     });
 
-    form?.addEventListener("submit", (e) => {
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
+
       if (nameError) nameError.textContent = "";
       if (attendError) attendError.textContent = "";
 
       const name = (nameInput?.value || "").trim();
-      const attendingEl = form.querySelector('input[name="attending"]:checked');
+      const attendingEl = form.querySelector(
+        'input[name="attending"]:checked'
+      );
+
       let valid = true;
 
       if (!name) {
@@ -728,11 +733,16 @@
         }
         valid = false;
       }
+
       if (!attendingEl) {
-        if (attendError)
-          attendError.textContent = getCopy("TEXT_RSVP_ATTENDING_REQUIRED_ERROR");
+        if (attendError) {
+          attendError.textContent = getCopy(
+            "TEXT_RSVP_ATTENDING_REQUIRED_ERROR"
+          );
+        }
         valid = false;
       }
+
       if (!valid) return;
 
       const payload = {
@@ -744,30 +754,70 @@
         savedAt: new Date().toISOString(),
       };
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch {
-        // Ignore storage errors in restricted contexts
-      }
+      const submitBtn = form.querySelector('[type="submit"]');
 
-      updateSavedBadge(payload);
-      form.style.display = "none";
-      if (successText) {
-        const guestCount = Number(payload.guests);
-        successText.textContent =
-          payload.attending === "yes"
-            ? formatCopy(
-              guestCount > 1
-                ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
-                : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
-              { name: payload.name, guestCount: String(guestCount) }
-            )
-            : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
-              name: payload.name,
-            });
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+
+        // Enregistrement dans Supabase
+        const { error } = await supabaseClient
+          .from("rsvp")
+          .insert({
+            nom: payload.name,
+            presence: payload.attending === "yes",
+            message: payload.message
+          });
+
+        if (error) {
+          console.error("Erreur Supabase :", error);
+          alert("Une erreur est survenue. Veuillez réessayer.");
+          return;
+        }
+
+        // Sauvegarde locale après confirmation Supabase
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(payload)
+          );
+        } catch {
+          // Ignore storage errors
+        }
+
+        updateSavedBadge(payload);
+
+        form.style.display = "none";
+
+        if (successText) {
+          const guestCount = Number(payload.guests);
+
+          successText.textContent =
+            payload.attending === "yes"
+              ? formatCopy(
+                guestCount > 1
+                  ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
+                  : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
+                {
+                  name: payload.name,
+                  guestCount: String(guestCount)
+                }
+              )
+              : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
+                name: payload.name
+              });
+        }
+
+        successBox?.classList.add("is-visible");
+
+      } catch (error) {
+        console.error("Erreur :", error);
+        alert("Impossible d'envoyer votre réponse. Réessayez.");
+
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-      successBox?.classList.add("is-visible");
     });
+
 
     updateSavedBadge(loadSaved());
   }

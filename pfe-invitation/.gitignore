@@ -2,3 +2,6 @@
 .env
 .env.*
 !.env.example
+# Supabase configuration
+js/supabase.js
+.env
