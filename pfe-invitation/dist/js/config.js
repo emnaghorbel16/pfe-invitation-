@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * STRUCTURE DE CONFIGURATION DE L'INVITATION DE SOUTENANCE PFE
+ * STRUCTURE DE CONFIGURATION DE L'INVITATION DE SOUTENANCE Mémoire
  * ============================================================================
  * Les valeurs de contenu proviennent du fichier .env et sont injectées au build.
  */
