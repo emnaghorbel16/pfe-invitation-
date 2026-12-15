@@ -2,7 +2,84 @@
   "use strict";
 
   const cfg = window.INVITATION_CONFIG || {};
+  const copy = window.INVITATION_ENV || {};
   const STORAGE_KEY = "pfe_rsvp_wiem_hnia_v1";
+
+  function getCopy(key) {
+    return typeof copy[key] === "string" ? copy[key] : "";
+  }
+
+  function formatCopy(key, values) {
+    return getCopy(key).replace(/\{(\w+)\}/g, (_match, name) =>
+      String(values[name] ?? "")
+    );
+  }
+
+  function hydrateEnvMarkup() {
+    document.querySelectorAll("[data-env-text]").forEach((el) => {
+      el.textContent = getCopy(el.dataset.envText);
+    });
+
+    const attributeBindings = [
+      ["data-env-aria-label", "aria-label"],
+      ["data-env-title", "title"],
+      ["data-env-alt", "alt"],
+      ["data-env-placeholder", "placeholder"],
+      ["data-env-content", "content"],
+    ];
+    attributeBindings.forEach(([dataAttribute, attribute]) => {
+      document.querySelectorAll(`[${dataAttribute}]`).forEach((el) => {
+        el.setAttribute(attribute, getCopy(el.getAttribute(dataAttribute)));
+      });
+    });
+  }
+
+  function escapeSvgText(value) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&apos;",
+    };
+    return value.replace(/[&<>"']/g, (character) => entities[character]);
+  }
+
+  function colorValue(key, fallback) {
+    const value = getCopy(key);
+    return /^#[\da-f]{6}$/i.test(value) ? value : fallback;
+  }
+
+  function hydratePageMetadata() {
+    document.title = formatCopy("TEXT_PAGE_TITLE_TEMPLATE", {
+      title: cfg.title || "",
+      candidate: cfg.candidate?.fullName || "",
+      institutionShort: cfg.institutionShort || "",
+      year: cfg.academicYear || "",
+    });
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.content = formatCopy("TEXT_PAGE_DESCRIPTION_TEMPLATE", {
+        subtitle: cfg.subtitle || "",
+        candidate: cfg.candidate?.fullName || "",
+        institution: cfg.institution || "",
+        year: cfg.academicYear || "",
+      });
+    }
+
+    const favicon = document.getElementById("siteFavicon");
+    const monogram = cfg.candidate?.monogram || "";
+    if (favicon && monogram) {
+      const svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">',
+        `<circle cx="32" cy="32" r="30" fill="${colorValue("COLOR_BURGUNDY", "#690D24")}" stroke="${colorValue("COLOR_GOLD", "#D4AF37")}" stroke-width="3"/>`,
+        `<text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="${colorValue("COLOR_IVORY", "#FAF7F0")}">${escapeSvgText(monogram)}</text>`,
+        "</svg>",
+      ].join("");
+      favicon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
+  }
 
   function applyEnvToConfig(env) {
     const has = (k) => Object.prototype.hasOwnProperty.call(env, k);
@@ -39,7 +116,7 @@
       const tk = `SCHEDULE_${i}_TIME`;
       const lk = `SCHEDULE_${i}_LABEL`;
       if (has(lk) && env[lk]) {
-        sched.push({ time: env[tk] || "À confirmer", label: env[lk] });
+        sched.push({ time: env[tk] || getCopy("TEXT_SCHEDULE_TIME_FALLBACK"), label: env[lk] });
       }
     }
     if (sched.length) cfg.schedule = sched;
@@ -73,6 +150,8 @@
      1. Hydratation du contenu depuis js/config.js
      ------------------------------------------------------------------------ */
   function hydrateFromConfig() {
+    hydrateEnvMarkup();
+    hydratePageMetadata();
     const setText = (id, value) => {
       const el = document.getElementById(id);
       if (el && typeof value === "string") el.textContent = value;
@@ -93,23 +172,33 @@
       }
     }
 
-    setText("heroTitle", cfg.title || "Ma Soutenance PFE");
+    setText("heroTitle", cfg.title || "");
     setText(
       "heroInstitution",
-      `${cfg.institutionShort || "ENIS • Sfax"} • ${cfg.academicYear || "2026–2027"}`
+      formatCopy("TEXT_HERO_INSTITUTION_TEMPLATE", {
+        institution: cfg.institutionShort || "",
+        year: cfg.academicYear || "",
+      })
     );
     setText(
       "heroDateLine",
-      [cfg.defense?.dateDisplay, cfg.defense?.timeDisplay]
-        .filter(Boolean)
-        .join("  •  ")
+      formatCopy("TEXT_HERO_DATE_LINE_TEMPLATE", {
+        date: cfg.defense?.dateDisplay || "",
+        time: cfg.defense?.timeDisplay || "",
+      })
     );
-    setText("heroFirstName", cfg.candidate?.firstName || "wiem");
-    setText("heroLastName", cfg.candidate?.lastName || "hnia");
+    setText("heroFirstName", cfg.candidate?.firstName || "");
+    setText("heroLastName", cfg.candidate?.lastName || "");
 
-    setText("crestBadge", `${cfg.candidate?.monogram || "EG"} • ${cfg.academicYear || "2026–2027"}`);
-    setText("welcomeHeadline", cfg.welcome?.headline || "Une Étape Vers l'Avenir");
-    setText("welcomeSubheadline", cfg.welcome?.subheadline || cfg.institution);
+    setText(
+      "crestBadge",
+      formatCopy("TEXT_CREST_BADGE_TEMPLATE", {
+        monogram: cfg.candidate?.monogram || "",
+        year: cfg.academicYear || "",
+      })
+    );
+    setText("welcomeHeadline", cfg.welcome?.headline || "");
+    setText("welcomeSubheadline", cfg.welcome?.subheadline || "");
     setText("welcomeMessage", cfg.welcome?.message || "");
 
     // Programme dynamique
@@ -123,7 +212,7 @@
         const timeEl = document.createElement("div");
         timeEl.className = "timeline-time reveal reveal--left";
         timeEl.style.transitionDelay = `${idx * 80}ms`;
-        timeEl.textContent = item.time || "À confirmer";
+        timeEl.textContent = item.time || getCopy("TEXT_SCHEDULE_TIME_FALLBACK");
 
         const dotEl = document.createElement("div");
         dotEl.className = "timeline-dot";
@@ -141,7 +230,7 @@
     }
 
     // Lieu & Carte
-    setText("venueName", cfg.venue?.name || cfg.institution);
+    setText("venueName", cfg.venue?.name || cfg.institution || "");
     setText("venueRoom", cfg.venue?.room || "");
     setText("venueAddress", cfg.venue?.addressLine || "");
 
@@ -155,30 +244,33 @@
     }
 
     // Tenue & Note
-    setText("dressCodeTitle", cfg.notes?.dressCodeTitle || "Tenue Souhaitée");
+    setText("dressCodeTitle", cfg.notes?.dressCodeTitle || "");
     setText("dressCodeText", cfg.notes?.dressCodeText || "");
-    setText("guestNoteTitle", cfg.notes?.guestNoteTitle || "Note aux Invités");
+    setText("guestNoteTitle", cfg.notes?.guestNoteTitle || "");
     setText("guestNoteText", cfg.notes?.guestNoteText || "");
 
     // RSVP
-    setText("rsvpTitle", cfg.rsvp?.title || "Confirmez Votre Présence");
+    setText("rsvpTitle", cfg.rsvp?.title || "");
     setText("rsvpSubtitle", cfg.rsvp?.subtitle || "");
-    setText("rsvpModalTitle", cfg.rsvp?.modalTitle || "Confirmer votre présence");
+    setText("rsvpModalTitle", cfg.rsvp?.modalTitle || "");
     const deadlineEl = document.getElementById("rsvpModalDeadline");
     if (deadlineEl) {
-      const dl = cfg.defense?.rsvpDeadline;
+      const dl = (cfg.defense?.rsvpDeadline || "").trim();
       deadlineEl.textContent =
-        dl && dl !== "À confirmer"
-          ? `Merci de confirmer avant le ${dl}`
-          : "Date limite de confirmation : à préciser";
+        dl && dl !== getCopy("TEXT_SCHEDULE_TIME_FALLBACK")
+          ? formatCopy("TEXT_RSVP_DEADLINE_TEMPLATE", { deadline: dl })
+          : getCopy("TEXT_RSVP_DEADLINE_UNSET");
     }
 
     // Footer
-    setText("footerClosing", cfg.footer?.closingLine || "Au plaisir de vous y retrouver !");
-    setText("footerSignature", cfg.footer?.signature || cfg.candidate?.fullName || "wiem hnia");
+    setText("footerClosing", cfg.footer?.closingLine || "");
+    setText("footerSignature", cfg.footer?.signature || cfg.candidate?.fullName || "");
     setText(
       "footerInstitution",
-      `${cfg.institution || "ENIS"} • ${cfg.academicYear || "2026–2027"}`
+      formatCopy("TEXT_FOOTER_INSTITUTION_TEMPLATE", {
+        institution: cfg.institution || "",
+        year: cfg.academicYear || "",
+      })
     );
   }
 
@@ -208,11 +300,11 @@
       if (audio.paused) {
         iconPlay.style.display = "block";
         iconPause.style.display = "none";
-        audioControl?.setAttribute("aria-label", "Lire la musique");
+        audioControl?.setAttribute("aria-label", getCopy("TEXT_AUDIO_PLAY_LABEL"));
       } else {
         iconPlay.style.display = "none";
         iconPause.style.display = "block";
-        audioControl?.setAttribute("aria-label", "Mettre la musique en pause");
+        audioControl?.setAttribute("aria-label", getCopy("TEXT_AUDIO_PAUSE_LABEL"));
       }
     }
 
@@ -349,14 +441,16 @@
     }
 
     const items = Array.from(grid.querySelectorAll(".date-scratch-item"));
-    if (!dateParts) {
-      instruction.textContent = "La date sera révélée dès sa confirmation.";
-    }
+    instruction.textContent = dateParts
+      ? getCopy("TEXT_DATE_SCRATCH_INSTRUCTION")
+      : getCopy("TEXT_DATE_PENDING_INSTRUCTION");
 
     let revealedCount = 0;
     const timeDisplay = (cfg.defense?.timeDisplay || "").trim();
-    const hasTime = timeDisplay && timeDisplay !== "Heure à confirmer";
-    status.textContent = hasTime ? `Heure : ${timeDisplay}` : "";
+    const hasTime = timeDisplay && timeDisplay !== getCopy("TEXT_UNCONFIRMED_TIME");
+    status.textContent = hasTime
+      ? formatCopy("TEXT_DATE_TIME_STATUS_TEMPLATE", { time: timeDisplay })
+      : "";
 
     function paintCover(ctx, width, height) {
       const gradient = ctx.createLinearGradient(0, 0, width, height);
@@ -384,7 +478,7 @@
       const value = item.querySelector(".date-scratch-value");
       const canvas = item.querySelector(".date-scratch-cover");
       const part = canvas?.dataset.datePart;
-      const dateValue = dateParts?.[part] || "—";
+      const dateValue = dateParts?.[part] || getCopy("TEXT_DATE_UNSET_VALUE");
       if (!value || !canvas) return;
 
       value.textContent = dateValue;
@@ -392,7 +486,9 @@
       const label = item.querySelector(".date-scratch-label")?.textContent || part;
       canvas.setAttribute(
         "aria-label",
-        `Gratter la carte ${label.toLocaleLowerCase("fr-FR")} pour révéler la date`
+        formatCopy("TEXT_DATE_CARD_ARIA_LABEL_TEMPLATE", {
+          part: label.toLocaleLowerCase("fr-FR"),
+        })
       );
 
       const bounds = canvas.getBoundingClientRect();
@@ -461,12 +557,12 @@
         revealedCount += 1;
         if (revealedCount === items.length) {
           instruction.textContent = dateParts
-            ? "La date est dévoilée !"
-            : "La date reste à confirmer.";
+            ? getCopy("TEXT_DATE_REVEALED_MESSAGE")
+            : getCopy("TEXT_DATE_STILL_PENDING_MESSAGE");
           status.textContent = hasTime
-            ? `Heure : ${timeDisplay}`
+            ? formatCopy("TEXT_DATE_TIME_STATUS_TEMPLATE", { time: timeDisplay })
             : dateParts
-              ? "À très bientôt !"
+              ? getCopy("TEXT_DATE_REVEALED_STATUS")
               : "";
         }
       }
@@ -554,9 +650,11 @@
         savedBadge.style.display = "none";
         return;
       }
-      const statusLabel =
-        data.attending === "yes" ? "Présence confirmée" : "Absence signalée";
-      savedBadge.textContent = `${statusLabel} (${data.name})`;
+      const statusTemplate =
+        data.attending === "yes"
+          ? "TEXT_RSVP_SAVED_CONFIRMED_TEMPLATE"
+          : "TEXT_RSVP_SAVED_DECLINED_TEMPLATE";
+      savedBadge.textContent = formatCopy(statusTemplate, { name: data.name || "" });
       savedBadge.style.display = "inline-block";
     }
 
@@ -625,12 +723,14 @@
       let valid = true;
 
       if (!name) {
-        if (nameError) nameError.textContent = "Veuillez saisir votre nom complet.";
+        if (nameError) {
+          nameError.textContent = getCopy("TEXT_RSVP_NAME_REQUIRED_ERROR");
+        }
         valid = false;
       }
       if (!attendingEl) {
         if (attendError)
-          attendError.textContent = "Veuillez indiquer votre réponse.";
+          attendError.textContent = getCopy("TEXT_RSVP_ATTENDING_REQUIRED_ERROR");
         valid = false;
       }
       if (!valid) return;
@@ -653,10 +753,18 @@
       updateSavedBadge(payload);
       form.style.display = "none";
       if (successText) {
+        const guestCount = Number(payload.guests);
         successText.textContent =
           payload.attending === "yes"
-            ? `Merci ${payload.name} ! Votre présence (${payload.guests} personne${Number(payload.guests) > 1 ? "s" : ""}) a bien été enregistrée. Au plaisir de vous retrouver à l'ENIS.`
-            : `Merci ${payload.name} d'avoir pris le temps de répondre. Nous penserons bien à vous lors de cette soutenance.`;
+            ? formatCopy(
+                guestCount > 1
+                  ? "TEXT_RSVP_SUCCESS_ATTENDING_PLURAL_TEMPLATE"
+                  : "TEXT_RSVP_SUCCESS_ATTENDING_SINGLE_TEMPLATE",
+                { name: payload.name, guestCount: String(guestCount) }
+              )
+            : formatCopy("TEXT_RSVP_SUCCESS_DECLINED_TEMPLATE", {
+                name: payload.name,
+              });
       }
       successBox?.classList.add("is-visible");
     });
