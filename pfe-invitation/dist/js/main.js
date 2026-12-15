@@ -420,9 +420,9 @@
     let dateParts = null;
 
     if (match) {
-      const year = 2026;
-      const month = 12;
-      const day = 17;
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
       const date = new Date(Date.UTC(year, month - 1, day));
       if (
         date.getUTCFullYear() === year &&
@@ -760,8 +760,10 @@
         if (submitBtn) submitBtn.disabled = true;
 
         // Enregistrement dans Supabase
+        if (!window.supabaseClient) {
+          throw new Error("Client Supabase non initialisé.");
+        }
 
-        // Enregistrement dans Supabase
         const { error } = await window.supabaseClient
           .from("rsvp")
           .insert({
@@ -769,7 +771,6 @@
             presence: payload.attending === "yes",
             message: payload.message
           });
-
 
         if (error) {
           console.error("Erreur Supabase :", error);
@@ -820,7 +821,6 @@
         if (submitBtn) submitBtn.disabled = false;
       }
     });
-
 
     updateSavedBadge(loadSaved());
   }

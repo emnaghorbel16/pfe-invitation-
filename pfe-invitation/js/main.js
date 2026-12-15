@@ -760,8 +760,10 @@
         if (submitBtn) submitBtn.disabled = true;
 
         // Enregistrement dans Supabase
+        if (!window.supabaseClient) {
+          throw new Error("Client Supabase non initialisé.");
+        }
 
-        // Enregistrement dans Supabase
         const { error } = await window.supabaseClient
           .from("rsvp")
           .insert({

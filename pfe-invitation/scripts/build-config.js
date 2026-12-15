@@ -144,10 +144,25 @@ function parseDotEnv(text) {
   return values;
 }
 
+const envConfigPath = path.join(projectRoot, "js", "env-config.js");
+
+function readExistingEnvConfig(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  const content = fs.readFileSync(filePath, "utf8");
+  const match = content.match(/window\.INVITATION_ENV\s*=\s*(\{[\s\S]*\})\s*;?/);
+  if (!match) return {};
+  try {
+    return JSON.parse(match[1]);
+  } catch {
+    return {};
+  }
+}
+
 const env = fs.existsSync(envPath)
   ? parseDotEnv(fs.readFileSync(envPath, "utf8"))
   : {};
-const publicConfig = {};
+const existingPublicConfig = readExistingEnvConfig(envConfigPath);
+const publicConfig = { ...existingPublicConfig };
 
 for (const key of publicKeys) {
   if (process.env[key] !== undefined) {
@@ -157,7 +172,6 @@ for (const key of publicKeys) {
   }
 }
 
-const envConfigPath = path.join(projectRoot, "js", "env-config.js");
 fs.writeFileSync(
   envConfigPath,
   `window.INVITATION_ENV = ${JSON.stringify(publicConfig, null, 2)};\n`,
